@@ -1,14 +1,16 @@
 // Downloads each long ElevenLabs take listed in audio/sources.json and cuts it into
 // one MP3 per line, at the 1.5 s pauses placed between lines. Runs in GitHub Actions.
-import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, copyFile } from 'node:fs/promises';
 import { execFileSync, spawnSync } from 'node:child_process';
 
 const sources = JSON.parse(await readFile('audio/sources.json', 'utf8'));
 await mkdir('tmp', { recursive: true });
 const report = [];
+const batch = sources.batch || 'main';
+const list = sources.chunks || sources;
 const ff = args => execFileSync('ffmpeg', ['-hide_banner', '-nostdin', '-y', ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
 
-for (const src of sources) {
+for (const src of list) {
   const file = `tmp/chunk-${src.n}.mp3`;
   try {
     const res = await fetch(src.url);
@@ -31,18 +33,22 @@ for (const src of sources) {
     for (let i = 0; i < src.ids.length; i++) {
       const a = i === 0 ? 0 : Math.max(0, cuts[i - 1].end - 0.08);
       const b = i === need ? dur : cuts[i].start + 0.15;
-      ff(['-ss', a.toFixed(3), '-to', b.toFixed(3), '-i', file, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.12', '-ac', '1', '-ar', '44100', '-b:a', '80k', `audio/${src.ids[i]}.mp3`]);
-      out.push({ id: src.ids[i], secs: +(b - a).toFixed(2) });
+      const ids = [].concat(src.ids[i]);
+      ff(['-ss', a.toFixed(3), '-to', b.toFixed(3), '-i', file, '-af', 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,apad=pad_dur=0.12', '-ac', '1', '-ar', '44100', '-b:a', '80k', `audio/${ids[0]}.mp3`]);
+      for (const extra of ids.slice(1)) await copyFile(`audio/${ids[0]}.mp3`, `audio/${extra}.mp3`);
+      out.push({ id: ids.join(','), secs: +(b - a).toFixed(2) });
     }
     const shortest = Math.min(...cuts.map(c => c.len)), longestLeft = inner.filter(x => !cuts.includes(x)).reduce((m, x) => Math.max(m, x.len), 0);
-    report.push({ n: src.n, ok: true, dur: +dur.toFixed(1), pauses: inner.length, shortestCut: +shortest.toFixed(2), longestUncut: +longestLeft.toFixed(2), clips: out });
+    report.push({ batch, n: src.n, ok: true, dur: +dur.toFixed(1), pauses: inner.length, shortestCut: +shortest.toFixed(2), longestUncut: +longestLeft.toFixed(2), clips: out });
   } catch (e) {
-    report.push({ n: src.n, ok: false, error: String(e.message || e) });
+    report.push({ batch, n: src.n, ok: false, error: String(e.message || e) });
   }
 }
 
 const have = new Set((await readdir('audio')).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
 const script = JSON.parse(await readFile('audio/script.json', 'utf8'));
 await writeFile('audio/manifest.json', JSON.stringify({ clips: script.map(c => c.id).filter(id => have.has(id)) }));
-await writeFile('audio/report.json', JSON.stringify(report, null, 1));
+let old = []; try { old = JSON.parse(await readFile('audio/report.json', 'utf8')); } catch (e) {}
+const merged = [...old.filter(o => !report.some(r => r.n === o.n && r.batch === o.batch)), ...report];
+await writeFile('audio/report.json', JSON.stringify(merged, null, 1));
 console.log(JSON.stringify(report.map(r => ({ n: r.n, ok: r.ok, error: r.error, pauses: r.pauses, shortestCut: r.shortestCut, longestUncut: r.longestUncut })), null, 1));
