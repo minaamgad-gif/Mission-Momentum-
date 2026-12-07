@@ -776,13 +776,17 @@ const Store = (() => {
       if (cfg) return auth.onAuthStateChanged(u => cb(u ? {uid:u.uid, email:u.email} : null));
       cb(localUid ? {uid:localUid} : null);
     },
+    pending: null,
     async signUp(staffId, pw, name, dept){
       const doc = newUser(staffId, name, dept);
       if (cfg){
-        const cred = await auth.createUserWithEmailAndPassword(staffEmail(staffId), pw);
-        await db.collection('he_users').doc(cred.user.uid).set(doc);
-        await api.saveBoard(cred.user.uid, doc);
-        return cred.user.uid;
+        let done; api.pending = new Promise(r => { done = r; });
+        try {
+          const cred = await auth.createUserWithEmailAndPassword(staffEmail(staffId), pw);
+          await db.collection('he_users').doc(cred.user.uid).set(doc);
+          await api.saveBoard(cred.user.uid, doc);
+          return cred.user.uid;
+        } finally { done(); api.pending = null; }
       }
       const d = ldb(), key = staffId.toLowerCase();
       if (d.accounts[key]) { const e = new Error('exists'); e.code = 'auth/email-already-in-use'; throw e; }
@@ -862,6 +866,7 @@ const ico = (k, cls) => { const s = document.createElementNS('http://www.w3.org/
 const UI = [{
   brand:'Host English', other:'العربية', otherLang:'ar', back:'Back',
   welcome:'Speak with ease', lead:'English for every department, a few minutes a day.',
+  setupT:'Administrator setup', setupLead:'Create the administrator account once. Your staff ID is already filled in. Choose your password and type it twice.', setupBtn:'Create administrator account', setupDone:'The administrator account already exists. Go to the main page and sign in with your password.',
   signIn:'Sign in', signUp:'Create my account', authLead:'Enter your staff ID and a password. If this is your first time, we will create your account.', newHere:'This staff ID has no account yet, or the password is not correct. If you are new, confirm your password and tell us your name and department.', tryAgain:'Wrong password? Try again', e_many:'Too many attempts. Please wait a minute and try again.', path:'Learning path', staffId:'Staff ID', password:'Password', confirm:'Confirm password', fullName:'Full name', dept:'Department',
   chooseDept:'Choose your department', go:'Continue', signOut:'Sign out',
   e_id:'Use 3 to 30 letters or numbers for your staff ID.', e_pw:'Use at least 8 characters for your password.', e_match:'The passwords do not match.', e_name:'Please enter your name.', e_dept:'Please choose your department.',
@@ -900,6 +905,7 @@ const UI = [{
 },{
   brand:'إنجليزية المُضيف', other:'English', otherLang:'en', back:'رجوع',
   welcome:'تحدّث بثقة', lead:'الإنجليزية لكل قسم، في دقائق قليلة كل يوم.',
+  setupT:'إعداد حساب المسؤول', setupLead:'أنشئ حساب المسؤول مرة واحدة. رقمك الوظيفي مكتوب بالفعل. اختر كلمة المرور واكتبها مرتين.', setupBtn:'أنشئ حساب المسؤول', setupDone:'حساب المسؤول موجود بالفعل. انتقل إلى الصفحة الرئيسية وسجّل الدخول بكلمة المرور.',
   signIn:'تسجيل الدخول', signUp:'أنشئ حسابي', authLead:'أدخل رقمك الوظيفي وكلمة مرور. إن كانت هذه أول مرة، فسننشئ حسابك.', newHere:'لا يوجد حساب لهذا الرقم الوظيفي بعد، أو كلمة المرور غير صحيحة. إن كنت جديداً، فأكّد كلمة المرور واكتب اسمك وقسمك.', tryAgain:'كلمة مرور خاطئة؟ حاول مجدداً', e_many:'محاولات كثيرة. انتظر دقيقة ثم حاول مجدداً.', path:'مسار التعلم', staffId:'الرقم الوظيفي', password:'كلمة المرور', confirm:'تأكيد كلمة المرور', fullName:'الاسم الكامل', dept:'القسم',
   chooseDept:'اختر قسمك', go:'متابعة', signOut:'تسجيل الخروج',
   e_id:'استخدم من 3 إلى 30 حرفاً أو رقماً للرقم الوظيفي.', e_pw:'استخدم 8 أحرف على الأقل لكلمة المرور.', e_match:'كلمتا المرور غير متطابقتين.', e_name:'يُرجى كتابة اسمك.', e_dept:'يُرجى اختيار قسمك.',
@@ -1219,7 +1225,7 @@ function authScreen(){
           const c = x.code || '';
           if (/invalid|wrong-password|user-not-found/.test(c)){
             stage = 2; more.hidden = false; backBtn.hidden = false; submit.textContent = T().signUp; iPw2.focus(); enter(more.children);
-          } else fail(/network/.test(c) ? T().e_net : /too-many/.test(c) ? T().e_many : T().e_gen);
+          } else fail(/network/.test(c) ? T().e_net : /too-many/.test(c) ? T().e_many : T().e_gen + ' (' + c + ')');
         }
       } else {
         if (pw.length < 8) { submit.disabled = false; return fail(T().e_pw); }
@@ -1235,6 +1241,31 @@ function authScreen(){
   if (Store.mode === 'local') w.append(el('p','foot', T().localNote));
   sheet.append(w); app.replaceChildren(hero, sheet);
   riseTitle(h1, .1); enter(form.children);
+}
+
+function setupScreen(){
+  U = null; chrome(); tabs();
+  const sheet = el('div','sheet'), w = el('div','wrap'); w.style.paddingTop = '28px';
+  const form = el('form','stack'); form.noValidate = true;
+  const field = (lbl, type, name, extra) => { const f = el('div','field'), l = el('label', null, lbl), i = el('input'); i.type = type; i.name = name; i.id = 'f-' + name; l.htmlFor = i.id; Object.assign(i, extra || {}); f.append(l, i); return [f, i]; };
+  const [fId, iId] = field(T().staffId, 'text', 'staff', {value:ADMIN_ID, readOnly:true, autocomplete:'username'});
+  const [fN, iName] = field(T().fullName, 'text', 'name', {autocomplete:'name'});
+  const [fPw, iPw] = field(T().password, 'password', 'pw', {autocomplete:'new-password'});
+  const [fPw2, iPw2] = field(T().confirm, 'password', 'pw2', {autocomplete:'new-password'});
+  const err = el('p','err'); err.hidden = true; err.setAttribute('role','alert');
+  const submit = el('button','cta primary block', T().setupBtn); submit.type = 'submit';
+  form.append(label(T().setupT), el('p', null, T().setupLead), fId, fN, fPw, fPw2, err, submit);
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); err.hidden = true;
+    if (iPw.value.length < 8) return fail(T().e_pw);
+    if (iPw.value !== iPw2.value) return fail(T().e_match);
+    submit.disabled = true;
+    try { history.replaceState(null, '', location.pathname); await Store.signUp(ADMIN_ID, iPw.value, iName.value.trim() || 'Administrator', 'management'); if (Store.mode === 'local') boot(); }
+    catch (x) { const c = x.code || ''; fail(/already-in-use/.test(c) ? T().setupDone : (T().e_gen + ' (' + c + ')')); }
+    submit.disabled = false;
+  });
+  w.append(form); sheet.append(w); app.replaceChildren(sheet); enter(form.children);
 }
 
 /* ================= onboarding ================= */
@@ -1660,17 +1691,24 @@ async function admin(){
 /* ================= router ================= */
 function route(){
   stopAll(); openPop = null;
-  if (!U) return authScreen();
+  if (!U) return location.hash === '#setup' ? setupScreen() : authScreen();
   const h = location.hash.replace('#','');
   tab = ['learn','board','watch','me','admin'].includes(h) ? h : 'learn';
   if (tab === 'board') leaderboard(); else if (tab === 'watch') watch(); else if (tab === 'me') profile(); else if (tab === 'admin') admin(); else learn();
 }
 async function boot(){
   Store.onAuth(async au => {
-    if (!au){ UID = null; U = null; authScreen(); return; }
+    if (!au){ UID = null; U = null; if (location.hash === '#setup') setupScreen(); else authScreen(); return; }
     UID = au.uid;
-    try { U = await Store.getUser(UID); } catch (e) { U = null; }
-    if (!U){ app.replaceChildren(el('p','wrap', T().loading)); setTimeout(async () => { U = await Store.getUser(UID); if (U) start(); }, 800); return; }
+    app.replaceChildren(el('p','wrap', T().loading));
+    if (Store.pending) { try { await Store.pending; } catch (e) {} }
+    for (let i = 0; i < 6 && !U; i++){ try { U = await Store.getUser(UID); } catch (e) { console.error(e); } if (!U) await new Promise(r => setTimeout(r, 700)); }
+    if (!U){
+      /* the account exists but has no profile yet: create one now */
+      const id = (au.email || '').split('@')[0];
+      U = newUser(id, id, id === ADMIN_ID ? 'management' : 'other'); U.goalSet = false;
+      try { await Store.saveUser(UID, U); await Store.saveBoard(UID, U); } catch (e) { console.error(e); app.replaceChildren(el('p','wrap err', T().e_gen + ' ' + (e.code || e.message || ''))); return; }
+    }
     start();
   });
 }
@@ -1681,7 +1719,7 @@ function start(){
   route();
 }
 langBtn.addEventListener('click', () => { L = L ? 0 : 1; try { localStorage.setItem('he-lang', L ? 'ar' : 'en'); } catch (e) {} if (U) route(); else authScreen(); });
-window.addEventListener('hashchange', () => { if (U) route(); });
+window.addEventListener('hashchange', () => { if (U) route(); else if (!UID) { if (location.hash === '#setup') setupScreen(); else authScreen(); } });
 document.addEventListener('click', e => { if (openPop && !e.target.closest('.pop') && !e.target.closest('.node')){ openPop.remove(); openPop = null; } });
 (async () => { chrome(); app.replaceChildren(el('p','wrap', T().loading)); try { await Store.init(); } catch (e) { console.error(e); } boot(); })();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
