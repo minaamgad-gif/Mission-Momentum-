@@ -746,7 +746,7 @@ const Store = (() => {
       const doc = newUser(staffId, name, dept);
       if (cfg){
         const cred = await auth.createUserWithEmailAndPassword(staffEmail(staffId), pw);
-        await db.collection('users').doc(cred.user.uid).set(doc);
+        await db.collection('he_users').doc(cred.user.uid).set(doc);
         await api.saveBoard(cred.user.uid, doc);
         return cred.user.uid;
       }
@@ -767,29 +767,29 @@ const Store = (() => {
     },
     async signOut(){ if (cfg) await auth.signOut(); localUid = null; try { sessionStorage.removeItem('he-uid'); } catch (e) {} },
     async getUser(uid){
-      if (cfg){ const s = await db.collection('users').doc(uid).get(); return s.exists ? s.data() : null; }
+      if (cfg){ const s = await db.collection('he_users').doc(uid).get(); return s.exists ? s.data() : null; }
       return ldb().users[uid] || null;
     },
     async saveUser(uid, doc){
-      if (cfg) { await db.collection('users').doc(uid).set(doc); return; }
+      if (cfg) { await db.collection('he_users').doc(uid).set(doc); return; }
       const d = ldb(); d.users[uid] = doc; lsave(d);
     },
     async saveBoard(uid, u){
       const row = {staffId:u.staffId, name:u.name, dept:u.dept, xp:u.xp, weekXp:u.weekXp, week:u.week, streak:u.streak, level:u.level};
-      if (cfg) { await db.collection('board').doc(uid).set(row); return; }
+      if (cfg) { await db.collection('he_board').doc(uid).set(row); return; }
       const d = ldb(); d.board[uid] = row; lsave(d);
     },
     async board(){
-      if (cfg){ const s = await db.collection('board').get(); return s.docs.map(x => ({uid:x.id, ...x.data()})); }
+      if (cfg){ const s = await db.collection('he_board').get(); return s.docs.map(x => ({uid:x.id, ...x.data()})); }
       const d = ldb(); return Object.entries(d.board).map(([uid, r]) => ({uid, ...r}));
     },
     async logEvent(ev){
-      if (cfg) { await db.collection('events').add(ev); return; }
+      if (cfg) { await db.collection('he_events').add(ev); return; }
       const d = ldb(); d.events.push(ev); if (d.events.length > 5000) d.events.shift(); lsave(d);
     },
     async adminData(){
       if (cfg){
-        const [u, e] = await Promise.all([db.collection('users').get(), db.collection('events').orderBy('at', 'desc').limit(5000).get()]);
+        const [u, e] = await Promise.all([db.collection('he_users').get(), db.collection('he_events').orderBy('at', 'desc').limit(5000).get()]);
         return {users:u.docs.map(x => ({uid:x.id, ...x.data()})), events:e.docs.map(x => x.data())};
       }
       const d = ldb(); return {users:Object.entries(d.users).map(([uid, x]) => ({uid, ...x})), events:d.events.slice().reverse()};

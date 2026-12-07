@@ -1,23 +1,40 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.email == 'mamgad@staff.hostenglish.app'; }
-    // private progress: the owner and the administrator
-    match /users/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create, update: if signedIn() && request.auth.uid == uid;
-      allow delete: if isAdmin();
+
+    // ---- Existing F1-Manager rule, kept exactly as it was (it expired on 29 Jan 2026) ----
+    // This rule allows anyone with your Firestore database reference to view, edit,
+    // and delete all data in your Firestore database. It is useful for getting
+    // started, but it is configured to expire after 30 days because it
+    // leaves your app open to attackers. At that time, all client
+    // requests to your Firestore database will be denied.
+    //
+    // Make sure to write security rules for your app before that time, or else
+    // all client requests to your Firestore database will be denied until you Update
+    // your rules
+    match /{document=**} {
+      allow read, write: if request.time < timestamp.date(2026, 1, 29);
     }
-    // public leaderboard rows: any signed-in staff member can read
-    match /board/{uid} {
-      allow read: if signedIn();
-      allow write: if signedIn() && request.auth.uid == uid;
+
+    // ---- Host English (staff English training) ----
+    function heSignedIn() { return request.auth != null && request.auth.token.email.matches('.*@staff[.]hostenglish[.]app$'); }
+    function heAdmin() { return request.auth != null && request.auth.token.email == 'mamgad@staff.hostenglish.app'; }
+    // private progress: the owner and the administrator
+    match /he_users/{uid} {
+      allow read: if heSignedIn() && (request.auth.uid == uid || heAdmin());
+      allow create, update: if heSignedIn() && request.auth.uid == uid;
+      allow delete: if heAdmin();
+    }
+    // leaderboard rows: any signed-in staff member can read
+    match /he_board/{uid} {
+      allow read: if heSignedIn();
+      allow write: if heSignedIn() && request.auth.uid == uid;
     }
     // activity log for reports: staff add their own, only the administrator reads
-    match /events/{id} {
-      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
-      allow read: if isAdmin();
+    match /he_events/{id} {
+      allow create: if heSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow read: if heAdmin();
     }
   }
 }
