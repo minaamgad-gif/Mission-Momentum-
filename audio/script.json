@@ -1,0 +1,2007 @@
+[
+{
+"id": "c-front-office-f-s0",
+"text": "Good morning. Welcome to the Waldorf Astoria.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-s1",
+"text": "May I have your name, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-s2",
+"text": "Here is your key. Your room is on the fifth floor.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-s3",
+"text": "Breakfast is from seven to eleven in the restaurant.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-v0",
+"text": "You can check in from three o’clock.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-v0m",
+"text": "You can check in from three o’clock.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-v1",
+"text": "May I see your passport, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-v1m",
+"text": "May I see your passport, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-v2",
+"text": "The elevators are on your right.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-v2m",
+"text": "The elevators are on your left.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-g",
+"text": "To ask a guest for something politely, start with May I. Then say what you need, and finish with please. For example: May I have your name, please? May I see your passport, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-g0",
+"text": "May I have your name, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-g1",
+"text": "May I have your credit card, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-g2",
+"text": "May I have your phone number, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-r0",
+"text": "Hello. I have a reservation.",
+"who": "guestA"
+},
+{
+"id": "c-front-office-f-r0a",
+"text": "Good afternoon, and welcome. May I have your name, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-r1",
+"text": "It’s Michael Brown.",
+"who": "guestA"
+},
+{
+"id": "c-front-office-f-r1a",
+"text": "Thank you, Mr. Brown. May I see your passport, please?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-f-r2",
+"text": "Here you are. What time is breakfast?",
+"who": "guestA"
+},
+{
+"id": "c-front-office-f-r2a",
+"text": "Breakfast is from seven to eleven in the restaurant.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-s0",
+"text": "I’m sorry for the wait. Thank you for your patience.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-s1",
+"text": "Would you like me to arrange a late check-out for you?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-s2",
+"text": "We’ve upgraded you to a suite with a view of the park.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-s3",
+"text": "Could I take a contact number, in case we need to reach you?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-v0",
+"text": "A late check-out until two o’clock is available.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-v0m",
+"text": "I’d be happy to arrange a late check-out until two o’clock.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-v1",
+"text": "We’ve upgraded you to a deluxe room.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-v1m",
+"text": "We’ve upgraded you to a suite this evening.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-v2",
+"text": "We take a small deposit for incidentals on arrival.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-v2m",
+"text": "We take a small deposit for incidentals, which is released at check-out.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-g",
+"text": "When you offer help, say Would you like me to, and then the action. When a guest asks for something, say I’d be happy to. Both sound warmer than Do you want, or OK.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-g0",
+"text": "Would you like me to arrange a taxi for you?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-g1",
+"text": "I’d be happy to keep your bags for you.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-g2",
+"text": "Would you like me to book a table for dinner?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-r0",
+"text": "Hi, I’ve just flown in from London. Is my room ready?",
+"who": "guestB"
+},
+{
+"id": "c-front-office-p-r0a",
+"text": "Welcome, and I hope the flight was comfortable. Your room isn’t quite ready yet, but I’ll make it a priority.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-r1",
+"text": "Oh no. I’m exhausted. Is there anything you can do?",
+"who": "guestB"
+},
+{
+"id": "c-front-office-p-r1a",
+"text": "Of course. Would you like to relax in the lounge? I’ll call you the moment it’s ready.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-p-r2",
+"text": "That would be lovely. Could I leave my bags?",
+"who": "guestB"
+},
+{
+"id": "c-front-office-p-r2a",
+"text": "I’d be happy to. Our bell team will look after them and take them up to your room.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-s0",
+"text": "I completely understand your frustration, and I’d like to put this right.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-s1",
+"text": "Allow me to look into it personally and come back to you within ten minutes.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-s2",
+"text": "As a gesture of goodwill, we’d like to take care of this evening’s dinner.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-s3",
+"text": "Should you need anything at all, I’m just a call away.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-v0",
+"text": "As a gesture of goodwill, dinner is with our compliments.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-v0m",
+"text": "As a gesture of goodwill, we’d like to take care of your dinner tonight.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-v1",
+"text": "Allow me to look into that for you.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-v1m",
+"text": "Allow me to look into that for you right away.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-v2",
+"text": "I’d like to put this right for you.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-v2m",
+"text": "I’m so sorry, and I’d like to put this right for you.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-g",
+"text": "Senior hosts soften direct statements. Use past forms and modal verbs: I was wondering if, It might be best to, Would it be convenient if. They sound considerate, never uncertain.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-g0",
+"text": "It might be best to move you to another room. Would that be convenient?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-g1",
+"text": "Would it be convenient to settle the bill now?",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-g2",
+"text": "I’m afraid we’re fully booked this evening.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-r0",
+"text": "There’s a minibar charge here. I never touched the minibar.",
+"who": "guestA"
+},
+{
+"id": "c-front-office-r-r0a",
+"text": "I’m sorry about that. Allow me to look into it right away.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-r1",
+"text": "This is the second mistake on this stay.",
+"who": "guestA"
+},
+{
+"id": "c-front-office-r-r1a",
+"text": "I completely understand your frustration. I’ve removed the charge, and I’ll make sure it doesn’t happen again.",
+"who": "tutor"
+},
+{
+"id": "c-front-office-r-r2",
+"text": "Well, thank you. I appreciate that.",
+"who": "guestA"
+},
+{
+"id": "c-front-office-r-r2a",
+"text": "It’s my pleasure. We’d love to welcome you back, and I’ve noted your preferences for next time.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-s0",
+"text": "Good morning. Housekeeping.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-s1",
+"text": "May I clean your room now?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-s2",
+"text": "I will come back later.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-s3",
+"text": "Here are some fresh towels for you.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-v0",
+"text": "Here are some fresh towels.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-v0m",
+"text": "Of course. I will bring more towels right away.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-v1",
+"text": "Would you like an extra pillow?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-v1m",
+"text": "Would you like an extra pillow?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-v2",
+"text": "The Do Not Disturb sign is on.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-v2m",
+"text": "I see the Do Not Disturb sign. I will come back later.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-g",
+"text": "Use I will, or I’ll, to promise a guest something. I’ll bring the towels. I’ll come back at two. Say the time if you can.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-g0",
+"text": "I’ll bring you some water.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-g1",
+"text": "I’ll come back at three o’clock.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-g2",
+"text": "I’ll clean your room now.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-r0",
+"text": "Yes? Who is it?",
+"who": "guestB"
+},
+{
+"id": "c-housekeeping-f-r0a",
+"text": "Good morning. Housekeeping. May I clean your room now?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-r1",
+"text": "Oh, I’m still getting ready.",
+"who": "guestB"
+},
+{
+"id": "c-housekeeping-f-r1a",
+"text": "No problem. I will come back later. What time is good for you?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-f-r2",
+"text": "Around twelve, please. And more towels?",
+"who": "guestB"
+},
+{
+"id": "c-housekeeping-f-r2a",
+"text": "Of course. I will come back at twelve with fresh towels.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-s0",
+"text": "I’m sorry, I didn’t realise you were in the room.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-s1",
+"text": "Would you prefer us to service the room this afternoon?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-s2",
+"text": "I’ve placed your belongings exactly where they were.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-s3",
+"text": "Let me check with my supervisor and come back to you.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-v0",
+"text": "Turndown service is available from six o’clock.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-v0m",
+"text": "Would you like turndown service this evening?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-v1",
+"text": "Laundry collected before nine is returned the same day.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-v1m",
+"text": "If we collect your laundry before nine, it will be returned the same day.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-v2",
+"text": "I’ve replenished your bathroom amenities.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-v2m",
+"text": "I’ve replenished the bathroom amenities for you.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-g",
+"text": "When you report a task you have just finished, use have plus the past participle: I’ve made the bed. I’ve replaced the towels. It tells the guest the result is ready now.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-g0",
+"text": "I’ve changed the sheets.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-g1",
+"text": "I’ve refilled the minibar.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-g2",
+"text": "I’ve fixed the lamp.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-r0",
+"text": "I can’t find my reading glasses. They were on the desk this morning.",
+"who": "guestA"
+},
+{
+"id": "c-housekeeping-p-r0a",
+"text": "I’m sorry to hear that. Let me help you look, and I’ll check with the attendant who serviced the room.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-r1",
+"text": "I really need them for a meeting at two.",
+"who": "guestA"
+},
+{
+"id": "c-housekeeping-p-r1a",
+"text": "I understand. I’ll check lost and found now and call you within fifteen minutes.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-p-r2",
+"text": "Thank you. They’re in a brown case.",
+"who": "guestA"
+},
+{
+"id": "c-housekeeping-p-r2a",
+"text": "Thank you, that helps. Reading glasses in a brown case. I’ll call you shortly.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-s0",
+"text": "Of course. We’ll arrange the room exactly as you prefer it.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-s1",
+"text": "I noticed you enjoy a cooler room, so I’ve set the temperature to nineteen degrees.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-s2",
+"text": "Please don’t hesitate to let us know if anything isn’t quite right.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-s3",
+"text": "We’ve taken the liberty of adding a few extra hangers.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-v0",
+"text": "We’ve taken the liberty of adding a few extra hangers.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-v0m",
+"text": "We’ve taken the liberty of adding a few extra hangers for your stay.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-v1",
+"text": "Our team will be completely discreet.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-v1m",
+"text": "Our team will be completely discreet while you’re working.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-v2",
+"text": "I’ve noted your pillow preference.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-v2m",
+"text": "I’ve noted your pillow preference for all your future stays.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-g",
+"text": "Anticipating a need means showing what you noticed. Use: I noticed that, so I’ve. Or: Since you mentioned, we’ve. It links what you saw to what you did.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-g0",
+"text": "I noticed you enjoy reading late, so I’ve added a reading lamp.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-g1",
+"text": "Since you mentioned your allergy, we’ve changed the pillows.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-g2",
+"text": "I noticed you enjoy green tea, so I’ve added a little more.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-r0",
+"text": "I know it’s late, but could someone press a dress for an event in the morning?",
+"who": "guestB"
+},
+{
+"id": "c-housekeeping-r-r0a",
+"text": "Certainly. It’s no trouble at all. May I collect it now, so it’s ready by seven?",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-r1",
+"text": "Seven would be perfect. It’s silk, so please be careful.",
+"who": "guestB"
+},
+{
+"id": "c-housekeeping-r-r1a",
+"text": "Of course. Our valet will hand-press it at a low temperature, and I’ll deliver it myself.",
+"who": "tutor"
+},
+{
+"id": "c-housekeeping-r-r2",
+"text": "You’ve been wonderful. Thank you.",
+"who": "guestB"
+},
+{
+"id": "c-housekeeping-r-r2a",
+"text": "It’s my pleasure. I hope the event is a lovely one.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-s0",
+"text": "In-Room Dining. How may I help you?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-s1",
+"text": "What would you like to order?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-s2",
+"text": "Your order will arrive in thirty minutes.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-s3",
+"text": "Would you like anything to drink?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-v0",
+"text": "What would you like to order?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-v0m",
+"text": "What would you like to order?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-v1",
+"text": "Do you have any allergies?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-v1m",
+"text": "Do you have any allergies?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-v2",
+"text": "Your order will arrive in thirty minutes.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-v2m",
+"text": "Your order will arrive in thirty minutes.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-g",
+"text": "Use Would you like to offer food and drinks. It is more polite than Do you want. Would you like some water? Would you like dessert?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-g0",
+"text": "Would you like some dessert?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-g1",
+"text": "Would you like some coffee?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-g2",
+"text": "Would you like some bread?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-r0",
+"text": "Hello, I’d like to order dinner.",
+"who": "guestA"
+},
+{
+"id": "c-in-room-dining-f-r0a",
+"text": "Good evening. In-Room Dining. What would you like to order?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-r1",
+"text": "A Caesar salad and the grilled chicken, please.",
+"who": "guestA"
+},
+{
+"id": "c-in-room-dining-f-r1a",
+"text": "Certainly. Do you have any allergies?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-f-r2",
+"text": "No allergies. How long will it take?",
+"who": "guestA"
+},
+{
+"id": "c-in-room-dining-f-r2a",
+"text": "Your order will arrive in about thirty minutes. Would you like anything to drink?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-s0",
+"text": "May I repeat your order, to make sure it’s correct?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-s1",
+"text": "The chef recommends the sea bass this evening.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-s2",
+"text": "I’m afraid the lamb is no longer available, but I can suggest the beef tenderloin.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-s3",
+"text": "Shall I bring the dessert a little later, so it stays warm?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-v0",
+"text": "I’d recommend the mushroom risotto.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-v0m",
+"text": "I’d recommend the mushroom risotto; it’s one of our chef’s favourites.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-v1",
+"text": "I’m afraid the soup isn’t available tonight.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-v1m",
+"text": "I’m afraid the soup isn’t available tonight, but I can suggest the garden salad.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-v2",
+"text": "May I repeat your order?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-v2m",
+"text": "May I repeat your order, to make sure it’s correct?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-g",
+"text": "Shall I, plus an action, offers to do something now. Shall I bring it at eight? Shall I add some ice? Your voice goes up at the end, because it’s a yes or no question.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-g0",
+"text": "Shall I open the wine for you?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-g1",
+"text": "Shall I bring some extra napkins?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-g2",
+"text": "Shall I clear the table?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-r0",
+"text": "I ordered forty-five minutes ago. Where’s my food?",
+"who": "guestB"
+},
+{
+"id": "c-in-room-dining-p-r0a",
+"text": "I’m so sorry for the delay. Let me check with the kitchen right now.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-r1",
+"text": "My meeting starts in twenty minutes.",
+"who": "guestB"
+},
+{
+"id": "c-in-room-dining-p-r1a",
+"text": "I understand. Your order is leaving the kitchen now and will be with you in five minutes.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-p-r2",
+"text": "Fine. Thank you.",
+"who": "guestB"
+},
+{
+"id": "c-in-room-dining-p-r2a",
+"text": "Thank you for your patience. Tonight’s dessert is with our compliments, with our apologies.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-s0",
+"text": "Might I suggest pairing it with our house-made sourdough?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-s1",
+"text": "The dish can certainly be prepared without dairy; I’ll let the chef know personally.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-s2",
+"text": "Should you wish to dine on the terrace, it would be our pleasure to set it up.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-s3",
+"text": "A glass of Chablis would complement the oysters beautifully.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-v0",
+"text": "A Pinot Grigio would complement the risotto.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-v0m",
+"text": "A glass of Pinot Grigio would complement the risotto beautifully.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-v1",
+"text": "The dish can be prepared without gluten.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-v1m",
+"text": "The dish can certainly be prepared without gluten.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-v2",
+"text": "Might I suggest our tasting menu?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-v2m",
+"text": "Might I suggest our tasting menu this evening?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-g",
+"text": "In refined service English, Should you wish means If you wish. Should you need anything, please call. Should you prefer a later time, we can adjust. It is formal and gracious.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-g0",
+"text": "Should you need more ice, please call us.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-g1",
+"text": "Should you prefer the terrace, we can set it up.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-g2",
+"text": "Should you have any questions, I’m here.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-r0",
+"text": "It’s our anniversary tomorrow. I’d like to arrange something special in the suite.",
+"who": "guestA"
+},
+{
+"id": "c-in-room-dining-r-r0a",
+"text": "Congratulations to you both. Might I suggest a private dinner on your terrace, with a menu designed by our chef?",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-r1",
+"text": "That sounds perfect. My partner doesn’t eat shellfish.",
+"who": "guestA"
+},
+{
+"id": "c-in-room-dining-r-r1a",
+"text": "Thank you for letting me know. The menu will be prepared without shellfish, and I’ll brief the chef personally.",
+"who": "tutor"
+},
+{
+"id": "c-in-room-dining-r-r2",
+"text": "And could it be a surprise?",
+"who": "guestA"
+},
+{
+"id": "c-in-room-dining-r-r2a",
+"text": "Of course. Should you wish, we’ll set it up while you’re both out, and keep everything discreet.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-s0",
+"text": "Good evening. Welcome to the bar.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-s1",
+"text": "What can I get for you?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-s2",
+"text": "Here is the menu.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-s3",
+"text": "Would you like it with ice?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-v0",
+"text": "Would you like it with ice?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-v0m",
+"text": "Would you like it with ice?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-v1",
+"text": "Would you like still or sparkling water?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-v1m",
+"text": "Would you like still or sparkling water?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-v2",
+"text": "I’ll bring the bill now.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-v2m",
+"text": "Of course. I’ll bring the bill now.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-g",
+"text": "Give two choices with or. Your voice goes up on the first choice and down on the second. Still, or sparkling? Red, or white?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-g0",
+"text": "Would you like tea or coffee?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-g1",
+"text": "Would you like red or white wine?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-g2",
+"text": "Would you like to sit inside or on the terrace?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-r0",
+"text": "Hi. Do you have a table for two?",
+"who": "guestB"
+},
+{
+"id": "c-bar-lounge-f-r0a",
+"text": "Good evening, and welcome. Yes, of course. Please follow me.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-r1",
+"text": "Thank you. What do you recommend?",
+"who": "guestB"
+},
+{
+"id": "c-bar-lounge-f-r1a",
+"text": "Our signature cocktail is very popular. Would you like to see the menu?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-f-r2",
+"text": "Two of those, please. And some water.",
+"who": "guestB"
+},
+{
+"id": "c-bar-lounge-f-r2a",
+"text": "Certainly. Would you like still or sparkling water?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-s0",
+"text": "Our signature cocktail is inspired by the original Peacock Alley.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-s1",
+"text": "Would you like to start a tab, or settle as you go?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-s2",
+"text": "May I suggest something a little lighter?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-s3",
+"text": "I’m afraid I’m unable to serve another drink this evening, but I’d be happy to bring you some water.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-v0",
+"text": "Would you like to start a tab?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-v0m",
+"text": "Would you like to start a tab?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-v1",
+"text": "Would you like it neat or on the rocks?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-v1m",
+"text": "Would you like your whisky neat or on the rocks?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-v2",
+"text": "We can make an alcohol-free version.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-v2m",
+"text": "We can make an alcohol-free version of that cocktail.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-g",
+"text": "Indirect questions sound softer. May I ask what you would like? Do you know which wine you prefer? After the opening, use statement order: what you would like, not what would you like.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-g0",
+"text": "May I ask what you would like?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-g1",
+"text": "May I ask where you’re from?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-g2",
+"text": "Do you know which wine you prefer?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-r0",
+"text": "Another one of these, please.",
+"who": "guestA"
+},
+{
+"id": "c-bar-lounge-p-r0a",
+"text": "I’m afraid I’m unable to serve another drink this evening, but I’d be happy to bring you some water and something to eat.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-r1",
+"text": "Come on, just one more.",
+"who": "guestA"
+},
+{
+"id": "c-bar-lounge-p-r1a",
+"text": "I understand, and I’m sorry. It’s for your wellbeing. May I offer you a coffee or a light snack?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-p-r2",
+"text": "Fine. A coffee, then.",
+"who": "guestA"
+},
+{
+"id": "c-bar-lounge-p-r2a",
+"text": "Of course. I’ll bring it right over. Would you like me to call a car for you later?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-s0",
+"text": "This single malt has notes of honey and a gentle smokiness.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-s1",
+"text": "If I may, the bartender has a reserve bottle that isn’t on the menu.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-s2",
+"text": "It’s been a pleasure hosting you this evening.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-s3",
+"text": "Shall I keep these seats for you tomorrow evening?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-v0",
+"text": "It has notes of cherry and vanilla.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-v0m",
+"text": "It has lovely notes of cherry and vanilla, with a soft finish.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-v1",
+"text": "The bartender can make something off the menu.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-v1m",
+"text": "Our bartender would be happy to create something off the menu for you.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-v2",
+"text": "Shall I keep these seats for you?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-v2m",
+"text": "Shall I keep these seats for you tomorrow evening?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-g",
+"text": "Describe drinks with sensory verbs: it has, it tastes, it finishes. Add precise adjectives: bright, rounded, smoky, long. It’s nice tells the guest nothing. It’s bright, with a long finish, sells the experience.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-g0",
+"text": "It’s bright and fresh, with notes of citrus.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-g1",
+"text": "It’s smooth and rounded, with a long finish.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-g2",
+"text": "It has rich notes of dark chocolate.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-r0",
+"text": "Good to be back. It’s been a long week.",
+"who": "guestB"
+},
+{
+"id": "c-bar-lounge-r-r0a",
+"text": "Welcome back, Ms. Laurent. It’s lovely to see you. Your usual, or shall I surprise you?",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-r1",
+"text": "Surprise me. Something light.",
+"who": "guestB"
+},
+{
+"id": "c-bar-lounge-r-r1a",
+"text": "Then let me make you a spritz with blood orange; it’s bright and not too sweet.",
+"who": "tutor"
+},
+{
+"id": "c-bar-lounge-r-r2",
+"text": "Perfect. You always know.",
+"who": "guestB"
+},
+{
+"id": "c-bar-lounge-r-r2a",
+"text": "You’re very kind. Shall I keep these seats for you tomorrow evening as well?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-s0",
+"text": "Good morning. Would you like a sunbed?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-s1",
+"text": "Here is your towel.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-s2",
+"text": "The pool is open from eight to eight.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-s3",
+"text": "Please call me if you need anything.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-v0",
+"text": "Would you like a sunbed in the shade?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-v0m",
+"text": "Would you like a sunbed in the shade?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-v1",
+"text": "Shall I open the umbrella for you?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-v1m",
+"text": "Shall I open the umbrella for you?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-v2",
+"text": "The lifeguard is on duty until six.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-v2m",
+"text": "The lifeguard is on duty until six o’clock.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-g",
+"text": "Use in for areas: in the shade, in the pool. Use on for surfaces: on the sunbed, on the terrace. Use next to for things side by side: next to the bar.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-g0",
+"text": "The towels are next to the bar.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-g1",
+"text": "Your sunbed is in the shade.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-g2",
+"text": "The menu is on the table.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-r0",
+"text": "Good morning. Are there any sunbeds free?",
+"who": "guestA"
+},
+{
+"id": "c-pool-beach-f-r0a",
+"text": "Good morning. Yes, of course. Would you like a sunbed in the shade or in the sun?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-r1",
+"text": "In the shade, please. We have two children.",
+"who": "guestA"
+},
+{
+"id": "c-pool-beach-f-r1a",
+"text": "Certainly. Here are four sunbeds next to the children’s pool, and fresh towels for you.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-f-r2",
+"text": "Lovely. Is there a lifeguard?",
+"who": "guestA"
+},
+{
+"id": "c-pool-beach-f-r2a",
+"text": "Yes, the lifeguard is on duty from eight to six. Please call me if you need anything.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-s0",
+"text": "May I offer you some chilled water and a cold towel?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-s1",
+"text": "The sun is very strong today, so you might want to reapply sunscreen.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-s2",
+"text": "I’m afraid the pool will close for twenty minutes for cleaning.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-s3",
+"text": "Would you like me to reserve a cabana for the afternoon?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-v0",
+"text": "We have a cabana available this afternoon.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-v0m",
+"text": "Would you like me to reserve a cabana for the afternoon?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-v1",
+"text": "The fresh fruit is complimentary.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-v1m",
+"text": "The fresh fruit is complimentary.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-v2",
+"text": "The pool will close for twenty minutes.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-v2m",
+"text": "I’m afraid the pool will close for twenty minutes.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-g",
+"text": "To give gentle advice, say You might want to, or I’d suggest. You should can sound strong. You might want to reapply sunscreen. I’d suggest a table in the shade.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-g0",
+"text": "You might want to drink some water; it’s very warm today.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-g1",
+"text": "I’d suggest moving to the shade for a while.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-g2",
+"text": "You might want to book a cabana early; they’re popular.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-r0",
+"text": "Why is everyone leaving the pool?",
+"who": "guestB"
+},
+{
+"id": "c-pool-beach-p-r0a",
+"text": "I’m afraid we’re closing the pool for a short while. There’s lightning nearby, and your safety comes first.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-r1",
+"text": "But we’ve only just arrived!",
+"who": "guestB"
+},
+{
+"id": "c-pool-beach-p-r1a",
+"text": "I’m so sorry. May I invite you to the lounge for a complimentary drink while we wait?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-p-r2",
+"text": "That would be nice. Will you tell us when it reopens?",
+"who": "guestB"
+},
+{
+"id": "c-pool-beach-p-r2a",
+"text": "Of course. I’ll come and find you the moment it’s safe.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-s0",
+"text": "The sea is a little choppy this afternoon, so you might prefer the infinity pool.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-s1",
+"text": "We’ve prepared a shaded cabana with your favourite sparkling water.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-s2",
+"text": "Our concierge would be delighted to arrange a sunset boat trip.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-s3",
+"text": "Should the wind pick up, we’ll move you somewhere more sheltered.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-v0",
+"text": "The sea is a little choppy this afternoon.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-v0m",
+"text": "The sea is a little choppy, so you might prefer the infinity pool.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-v1",
+"text": "There’s a more sheltered spot by the dunes.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-v1m",
+"text": "May I move you somewhere more sheltered?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-v2",
+"text": "Our concierge would be delighted to arrange it.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-v2m",
+"text": "Our concierge would be delighted to arrange a sunset cruise.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-g",
+"text": "The first conditional links a possible event to your plan. If the wind picks up, we’ll move you. Use the present after if, and will in the result.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-g0",
+"text": "If it rains, we’ll move you to the lounge.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-g1",
+"text": "If you get hungry, I’ll bring the menu.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-g2",
+"text": "If the sun gets too strong, I’ll open the umbrella.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-r0",
+"text": "We came all this way for the beach, and now we can’t swim?",
+"who": "guestA"
+},
+{
+"id": "c-pool-beach-r-r0a",
+"text": "I completely understand your disappointment. The sea is too choppy today, but might I suggest the infinity pool, which overlooks the bay?",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-r1",
+"text": "It’s our honeymoon. We wanted it to be special.",
+"who": "guestA"
+},
+{
+"id": "c-pool-beach-r-r1a",
+"text": "Congratulations to you both. We’ve prepared a private cabana with chilled champagne, with our compliments.",
+"who": "tutor"
+},
+{
+"id": "c-pool-beach-r-r2",
+"text": "That’s very thoughtful. Thank you.",
+"who": "guestA"
+},
+{
+"id": "c-pool-beach-r-r2a",
+"text": "It’s our pleasure. Should the sea calm down this afternoon, I’ll let you know straight away.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-s0",
+"text": "Thank you very much.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-s1",
+"text": "You’re welcome. It’s my pleasure.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-s2",
+"text": "Excuse me, sir. May I help you?",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-s3",
+"text": "Have a wonderful day.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-v0",
+"text": "Excuse me, madam.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-v0m",
+"text": "Excuse me, madam. May I help you?",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-v1",
+"text": "It’s my pleasure.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-v1m",
+"text": "It’s my pleasure.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-v2",
+"text": "I’m sorry about that.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-v2m",
+"text": "I’m so sorry about that.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-g",
+"text": "Use sir for a man and madam for a woman when you don’t know the name. When you know it, use Mr. or Ms. with the family name: Good morning, Ms. Haddad.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-g0",
+"text": "Good morning, Mr. Haddad.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-g1",
+"text": "Thank you, madam.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-g2",
+"text": "Have a lovely evening, Ms. Chen.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-r0",
+"text": "Excuse me, where is the spa?",
+"who": "guestB"
+},
+{
+"id": "c-service-language-f-r0a",
+"text": "Good afternoon, madam. The spa is on the second floor. May I show you the way?",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-r1",
+"text": "Yes, please. Thank you.",
+"who": "guestB"
+},
+{
+"id": "c-service-language-f-r1a",
+"text": "It’s my pleasure. This way, please.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-f-r2",
+"text": "You’re very kind.",
+"who": "guestB"
+},
+{
+"id": "c-service-language-f-r2a",
+"text": "Thank you, madam. Here is the spa. Have a wonderful afternoon.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-s0",
+"text": "Certainly. Let me take care of that for you.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-s1",
+"text": "I’d be glad to help.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-s2",
+"text": "I’m afraid that isn’t possible, but here’s what I can do.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-s3",
+"text": "Is there anything else I can help you with?",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-v0",
+"text": "Certainly. Let me take care of that.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-v0m",
+"text": "Certainly. Let me take care of that for you.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-v1",
+"text": "I’m afraid the spa is fully booked today.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-v1m",
+"text": "I’m afraid the spa is fully booked today.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-v2",
+"text": "But here’s what I can do.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-v2m",
+"text": "But here’s what I can do: I can book you for tomorrow morning.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-g",
+"text": "Some everyday words sound too casual for our guests. Replace No problem with My pleasure. Replace Hold on with One moment, please. Replace I don’t know with Let me find out for you.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-g0",
+"text": "It’s my pleasure.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-g1",
+"text": "One moment, please.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-g2",
+"text": "Let me find out for you.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-r0",
+"text": "Can I have a late check-out at six p.m.?",
+"who": "guestA"
+},
+{
+"id": "c-service-language-p-r0a",
+"text": "I’m afraid six o’clock isn’t possible today, but here’s what I can do: a late check-out until two, and our lounge after that.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-r1",
+"text": "Two is fine. Can I still shower afterwards?",
+"who": "guestA"
+},
+{
+"id": "c-service-language-p-r1a",
+"text": "Certainly. Our spa changing rooms are yours to use, with fresh towels.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-p-r2",
+"text": "Great. Thank you.",
+"who": "guestA"
+},
+{
+"id": "c-service-language-p-r2a",
+"text": "My pleasure. Is there anything else I can help you with?",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-s0",
+"text": "I hear you, and you’re absolutely right to raise it.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-s1",
+"text": "What I’d suggest is this: let me handle it, and I’ll update you personally.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-s2",
+"text": "I’m terribly sorry; that falls well short of what you should expect from us.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-s3",
+"text": "It would be my pleasure to make this a stay you’ll remember for the right reasons.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-v0",
+"text": "You’re absolutely right to raise it.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-v0m",
+"text": "You’re absolutely right to raise this, and I’m sorry.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-v1",
+"text": "I’ll update you personally.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-v1m",
+"text": "I’ll update you personally within the hour.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-v2",
+"text": "That falls well short of our standard.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-v2m",
+"text": "That falls well short of what you should expect from us.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-g",
+"text": "Listen. Empathise. Apologise. Resolve. Notify. Listen without interrupting. Empathise: I can see why that’s frustrating. Apologise sincerely. Resolve with one specific action. Then notify the guest when it’s done.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-g0",
+"text": "I can see why that was frustrating, and I understand.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-g1",
+"text": "I’m truly sorry your dish arrived cold.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-g2",
+"text": "Everything is now taken care of. Thank you for your patience.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-r0",
+"text": "I didn’t sleep at all. There was a party next door until three!",
+"who": "guestB"
+},
+{
+"id": "c-service-language-r-r0a",
+"text": "I’m truly sorry. That falls well short of what you should expect. May we speak in the lounge, where it’s quieter?",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-r1",
+"text": "I have a big presentation today.",
+"who": "guestB"
+},
+{
+"id": "c-service-language-r-r1a",
+"text": "I understand. I’ll move you to a quiet suite on a higher floor this afternoon, and tonight is with our compliments.",
+"who": "tutor"
+},
+{
+"id": "c-service-language-r-r2",
+"text": "Thank you. That’s what I needed to hear.",
+"who": "guestB"
+},
+{
+"id": "c-service-language-r-r2a",
+"text": "Thank you for telling us. I’ll call you once your new suite is ready. Good luck with the presentation.",
+"who": "tutor"
+},
+{
+"id": "p-a1-1-0",
+"who": "guestB",
+"text": "Good morning! How are you?"
+},
+{
+"id": "p-a1-2-0",
+"who": "guestA",
+"text": "What’s your name?"
+},
+{
+"id": "p-a1-3-0",
+"who": "guestB",
+"text": "Can I have some water, please?"
+},
+{
+"id": "p-a1-4-0",
+"who": "guestA",
+"text": "Where is the restaurant?"
+},
+{
+"id": "p-a1-5-0",
+"who": "guestB",
+"text": "Thank you very much."
+},
+{
+"id": "p-a2-1-0",
+"who": "guestA",
+"text": "Excuse me, what time does breakfast start?"
+},
+{
+"id": "p-a2-2-0",
+"who": "guestB",
+"text": "Could you call me a taxi, please?"
+},
+{
+"id": "p-a2-3-0",
+"who": "tutor",
+"text": "Your room is on the fourth floor."
+},
+{
+"id": "p-a2-4-0",
+"who": "tutor",
+"text": "Would you like some more coffee?"
+},
+{
+"id": "p-a2-5-0",
+"who": "tutor",
+"text": "The pool closes at eight tonight."
+},
+{
+"id": "p-b1-1-0",
+"who": "tutor",
+"text": "I’ll bring fresh towels in ten minutes."
+},
+{
+"id": "p-b1-2-0",
+"who": "tutor",
+"text": "We’ve upgraded you to a room with a view."
+},
+{
+"id": "p-b1-3-0",
+"who": "guestA",
+"text": "Hi. I booked a room for two nights, but I’d like to stay one more."
+},
+{
+"id": "p-b1-3-1",
+"who": "guestB",
+"text": "Let me check. Yes, we have availability, but the rate is a little higher on Friday."
+},
+{
+"id": "p-b1-4-0",
+"who": "guestB",
+"text": "Is the spa open now?"
+},
+{
+"id": "p-b1-4-1",
+"who": "guestA",
+"text": "It is, but the massages are fully booked until four."
+},
+{
+"id": "p-b1-4-2",
+"who": "guestB",
+"text": "Oh. Then I’ll just use the pool."
+},
+{
+"id": "p-b1-5-0",
+"who": "guestA",
+"text": "My key isn’t working."
+},
+{
+"id": "p-b1-5-1",
+"who": "guestB",
+"text": "I’m sorry about that. It may have been next to your phone. I’ll make you a new one."
+},
+{
+"id": "p-b2-1-0",
+"who": "tutor",
+"text": "If you’d like, I can arrange for your luggage to be sent up."
+},
+{
+"id": "p-b2-2-0",
+"who": "tutor",
+"text": "I’m afraid we’ve had to move your reservation to eight thirty."
+},
+{
+"id": "p-b2-3-0",
+"who": "guestB",
+"text": "Do you think the restaurant could do something without nuts? My son’s allergic."
+},
+{
+"id": "p-b2-3-1",
+"who": "guestA",
+"text": "I’ll speak to the chef, but the dessert menu might be limited."
+},
+{
+"id": "p-b2-3-2",
+"who": "guestB",
+"text": "That’s fine, as long as the main course is safe."
+},
+{
+"id": "p-b2-4-0",
+"who": "guestA",
+"text": "I was told the room would face the sea."
+},
+{
+"id": "p-b2-4-1",
+"who": "guestB",
+"text": "I can see that note on your booking. I’m so sorry; we can move you this afternoon."
+},
+{
+"id": "p-b2-5-0",
+"who": "guestB",
+"text": "We’re thinking of the city tour, but it’s eight hours."
+},
+{
+"id": "p-b2-5-1",
+"who": "guestA",
+"text": "There’s a half-day option that covers the main sights."
+},
+{
+"id": "p-b2-5-2",
+"who": "guestB",
+"text": "That sounds far more manageable."
+},
+{
+"id": "p-c1-1-0",
+"who": "guestA",
+"text": "I’m not saying the room isn’t nice. It’s just not quite what we were expecting."
+},
+{
+"id": "p-c1-1-1",
+"who": "guestB",
+"text": "I appreciate you telling me. What were you hoping for?"
+},
+{
+"id": "p-c1-2-0",
+"who": "guestB",
+"text": "Honestly, I could do with a quiet night in."
+},
+{
+"id": "p-c1-2-1",
+"who": "guestA",
+"text": "Then shall I cancel the dinner reservation and send up a menu?"
+},
+{
+"id": "p-c1-3-0",
+"who": "guestA",
+"text": "Well, that was certainly an experience. I don’t think we’ll be ordering the fish again."
+},
+{
+"id": "p-c1-4-0",
+"who": "guestB",
+"text": "We’d love to stay longer, but our flight waits for no one."
+},
+{
+"id": "p-c1-5-0",
+"who": "guestA",
+"text": "I’ll leave it in your capable hands."
+},
+{
+"id": "p-c2-1-0",
+"who": "guestB",
+"text": "The view is stunning. Shame about the walls being paper-thin."
+},
+{
+"id": "p-c2-2-0",
+"who": "guestA",
+"text": "Don’t go to any trouble on my account, though a later check-out wouldn’t go amiss."
+},
+{
+"id": "p-c2-3-0",
+"who": "guestB",
+"text": "Let’s just say the service at breakfast was rather leisurely."
+},
+{
+"id": "p-c2-4-0",
+"who": "guestA",
+"text": "I’d hardly call twenty minutes right away."
+},
+{
+"id": "p-c2-5-0",
+"who": "guestB",
+"text": "You’ve outdone yourselves, though I suspect my waistline may disagree."
+}
+]

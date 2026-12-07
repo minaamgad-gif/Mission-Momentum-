@@ -1,0 +1,30 @@
+name: Build Host English audio pack
+on:
+  push:
+    branches: [host-english]
+    paths: ['audio/sources.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: host-english-audio
+  cancel-in-progress: false
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download and slice the ElevenLabs takes
+        run: node tools/split-audio.mjs
+      - name: Commit the clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          git commit -m "Audio pack: sliced ElevenLabs clips" || echo "nothing to commit"
+          git push
