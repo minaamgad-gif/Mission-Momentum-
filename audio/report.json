@@ -1,0 +1,24 @@
+[
+ {
+  "n": 11,
+  "ok": true,
+  "dur": 13.2,
+  "pauses": 3,
+  "shortestCut": 1.71,
+  "longestUncut": 0.85,
+  "clips": [
+   {
+    "id": "p-c2-1-0",
+    "secs": 3.98
+   },
+   {
+    "id": "p-c2-3-0",
+    "secs": 2.93
+   },
+   {
+    "id": "p-c2-5-0",
+    "secs": 3.35
+   }
+  ]
+ }
+]
