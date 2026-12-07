@@ -1,0 +1,27 @@
+name: Verify Host English audio
+on:
+  push:
+    branches: [host-english]
+    paths: ['audio/verify.request']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: host-english-audio
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q faster-whisper
+      - run: python tools/verify-audio.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/verify.json
+          git commit -m "Audio check: transcripts of every clip" || echo "nothing to commit"
+          git pull --rebase -q && git push
