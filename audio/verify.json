@@ -1,57 +1,15 @@
 [
  {
-  "id": "c-service-language-r-g1",
-  "score": 0.105,
-  "text": "I’m truly sorry your dish arrived cold.",
-  "heard": "Everything is now taken care of. Thank you for your patience."
- },
- {
-  "id": "c-service-language-r-g0",
-  "score": 0.111,
-  "text": "I can see why that was frustrating, and I understand.",
-  "heard": "I'm truly sorry your dish arrived cold."
- },
- {
-  "id": "c-service-language-r-g2",
-  "score": 0.167,
-  "text": "Everything is now taken care of. Thank you for your patience.",
-  "heard": "I'm truly sorry. That falls well short of what you should expect."
- },
- {
-  "id": "c-front-office-p-s0",
-  "score": 0.522,
-  "text": "I’m sorry for the wait. Thank you for your patience.",
-  "heard": "May I see your passport please? I'm sorry for the wait."
- },
- {
-  "id": "c-front-office-r-r0",
-  "score": 0.552,
-  "text": "There’s a minibar charge here. I never touched the minibar.",
-  "heard": "There's a mini bar charge here. I never touch the mini bar. It's a big deal."
- },
- {
-  "id": "c-front-office-f-r1a",
-  "score": 0.571,
-  "text": "Thank you, Mr. Brown. May I see your passport, please?",
-  "heard": "Thank you, Mr. Brown."
- },
- {
-  "id": "c-in-room-dining-r-v0",
-  "score": 0.571,
-  "text": "A Pinot Grigio would complement the risotto.",
-  "heard": "A Pino Greudio would compliment the risotto."
- },
- {
-  "id": "c-service-language-r-r0a",
-  "score": 0.606,
-  "text": "I’m truly sorry. That falls well short of what you should expect. May we speak in the lounge, where it’s quieter?",
-  "heard": "May we speak in the lounge where it's quieter?"
- },
- {
   "id": "c-service-language-f-r2",
   "score": 0.667,
   "text": "You’re very kind.",
   "heard": "very kind. //"
+ },
+ {
+  "id": "c-in-room-dining-r-v0",
+  "score": 0.714,
+  "text": "A Pinot Grigio would complement the risotto.",
+  "heard": "A pinot greedio would compliment the risotto."
  },
  {
   "id": "c-housekeeping-p-g1",
@@ -81,7 +39,7 @@
   "id": "c-service-language-r-g",
   "score": 0.75,
   "text": "Listen. Empathise. Apologise. Resolve. Notify. Listen without interrupting. Empathise: I can see why that’s frustrating. Apologise sincerely. Resolve with one specific action. Then notify the guest when it’s done.",
-  "heard": "Listen, empathize, apologize, resolve, notify, listen without interrupting. Empathize, I can see why that's frustrating. Apologize sincerely, resolve with one specific action. Then notify the guest when it's done. I can see why that was frustrating and I understand."
+  "heard": "Listen, empathize, apologize, resolve, notify, listen without interrupting. Empathize, I can see why that's frustrating. Apologize sincerely, resolve with one specific action. Then notify the guest when it's done. I can see why that was frustrating, and I understand."
  },
  {
   "id": "p-a1-4-0",
@@ -105,7 +63,7 @@
   "id": "c-in-room-dining-r-s3",
   "score": 0.778,
   "text": "A glass of Chablis would complement the oysters beautifully.",
-  "heard": "A glass of shably would compliment the oysters beautifully."
+  "heard": "A glass of shabley would compliment the oysters beautifully."
  },
  {
   "id": "c-housekeeping-p-v0m",
@@ -120,16 +78,22 @@
   "heard": "Good morning. Are there any sun beds free?"
  },
  {
-  "id": "c-front-office-p-s1",
-  "score": 0.828,
-  "text": "Would you like me to arrange a late check-out for you?",
-  "heard": "Thank you for your patience. Would you like me to arrange a late check out for you?"
+  "id": "p-b1-3-1",
+  "score": 0.8,
+  "text": "Let me check. Yes, we have availability, but the rate is a little higher on Friday.",
+  "heard": "Let me check. Yes, we have availability, but the rate is a little higher on Friday. Okay. All right. Okay. All right. Okay. Okay."
+ },
+ {
+  "id": "c-front-office-p-v1",
+  "score": 0.824,
+  "text": "We’ve upgraded you to a deluxe room.",
+  "heard": "We've upgraded you to a day luxe room."
  },
  {
   "id": "c-housekeeping-f-r2",
   "score": 0.833,
   "text": "Around twelve, please. And more towels?",
-  "heard": "Around 12, please, and more towels."
+  "heard": "Around 12, please. And more towels."
  },
  {
   "id": "c-in-room-dining-p-r1",
@@ -178,12 +142,6 @@
   "score": 0.857,
   "text": "Your order will arrive in thirty minutes.",
   "heard": "Your order will arrive in 30 minutes."
- },
- {
-  "id": "c-in-room-dining-p-v0m",
-  "score": 0.857,
-  "text": "I’d recommend the mushroom risotto; it’s one of our chef’s favourites.",
-  "heard": "I'd recommend the Mushroom Rosado. It's one of our chef's favorites."
  },
  {
   "id": "c-pool-beach-f-v2",
@@ -252,6 +210,12 @@
   "heard": "I really need them for a meeting at 2."
  },
  {
+  "id": "c-pool-beach-f-v2m",
+  "score": 0.889,
+  "text": "The lifeguard is on duty until six o’clock.",
+  "heard": "The lifeguard is on duty until 6 o'clock."
+ },
+ {
   "id": "c-bar-lounge-p-v1m",
   "score": 0.9,
   "text": "Would you like your whisky neat or on the rocks?",
@@ -268,6 +232,12 @@
   "score": 0.909,
   "text": "Of course. I will come back at twelve with fresh towels.",
   "heard": "Of course, I will come back at 12 with fresh towels."
+ },
+ {
+  "id": "c-housekeeping-r-r0",
+  "score": 0.909,
+  "text": "I know it’s late, but could someone press a dress for an event in the morning?",
+  "heard": "I know it's late, but could someone press address for an event in the morning?"
  },
  {
   "id": "c-housekeeping-r-r1",
@@ -298,6 +268,12 @@
   "score": 0.909,
   "text": "There’s a half-day option that covers the main sights.",
   "heard": "There's a half-day option that covers the main sites."
+ },
+ {
+  "id": "c-bar-lounge-r-r0a",
+  "score": 0.914,
+  "text": "Welcome back, Ms. Laurent. It’s lovely to see you. Your usual, or shall I surprise you?",
+  "heard": "Welcome back, Ms. Laurent. It's lovely to see you. You're usual, or shall I surprise you?"
  },
  {
   "id": "p-c2-2-0",
@@ -336,6 +312,12 @@
   "heard": "Your order will arrive in about 30 minutes. Would you like anything to drink?"
  },
  {
+  "id": "c-in-room-dining-p-v0m",
+  "score": 0.929,
+  "text": "I’d recommend the mushroom risotto; it’s one of our chef’s favourites.",
+  "heard": "I'd recommend the mushroom risotto. It's one of our chef's favorites."
+ },
+ {
   "id": "c-service-language-r-r0",
   "score": 0.929,
   "text": "I didn’t sleep at all. There was a party next door until three!",
@@ -351,7 +333,7 @@
   "id": "c-front-office-f-r2",
   "score": 0.933,
   "text": "Here you are. What time is breakfast?",
-  "heard": "Here you are and what time is breakfast."
+  "heard": "Here you are and what time is breakfast?"
  },
  {
   "id": "c-front-office-r-s1",
@@ -382,18 +364,6 @@
   "score": 0.939,
   "text": "Use sir for a man and madam for a woman when you don’t know the name. When you know it, use Mr. or Ms. with the family name: Good morning, Ms. Haddad.",
   "heard": "You, sir, for a man and madam for a woman when you don't know the name. When you know it, use Mr. or Ms. with the family name. Good morning, Ms. Hadad."
- },
- {
-  "id": "c-front-office-f-v0",
-  "score": 0.941,
-  "text": "You can check in from three o’clock.",
-  "heard": "You can check in from three o'clock. You"
- },
- {
-  "id": "c-front-office-f-v0m",
-  "score": 0.941,
-  "text": "You can check in from three o’clock.",
-  "heard": "You can check in from three o'clock. You"
  },
  {
   "id": "c-in-room-dining-p-r1a",
@@ -430,6 +400,12 @@
   "score": 0.957,
   "text": "You might want to book a cabana early; they’re popular.",
   "heard": "You might want to book a cabana early. They're popular. You"
+ },
+ {
+  "id": "c-front-office-p-s1",
+  "score": 0.96,
+  "text": "Would you like me to arrange a late check-out for you?",
+  "heard": "Would you like me to arrange a late check out for you? Uh..."
  },
  {
   "id": "c-pool-beach-r-g",
@@ -472,6 +448,18 @@
   "score": 1.0,
   "text": "Here is your key. Your room is on the fifth floor.",
   "heard": "Here is your key. Your room is on the fifth floor."
+ },
+ {
+  "id": "c-front-office-f-v0",
+  "score": 1.0,
+  "text": "You can check in from three o’clock.",
+  "heard": "You can check in from three o'clock."
+ },
+ {
+  "id": "c-front-office-f-v0m",
+  "score": 1.0,
+  "text": "You can check in from three o’clock.",
+  "heard": "You can check in from three o'clock."
  },
  {
   "id": "c-front-office-f-v1",
@@ -534,6 +522,18 @@
   "heard": "It's Michael Brown."
  },
  {
+  "id": "c-front-office-f-r1a",
+  "score": 1.0,
+  "text": "Thank you, Mr. Brown. May I see your passport, please?",
+  "heard": "Thank you, Mr. Brown. May I see your passport, please?"
+ },
+ {
+  "id": "c-front-office-p-s0",
+  "score": 1.0,
+  "text": "I’m sorry for the wait. Thank you for your patience.",
+  "heard": "I'm sorry for the wait. Thank you for your patience."
+ },
+ {
   "id": "c-front-office-p-s2",
   "score": 1.0,
   "text": "We’ve upgraded you to a suite with a view of the park.",
@@ -550,12 +550,6 @@
   "score": 1.0,
   "text": "I’d be happy to arrange a late check-out until two o’clock.",
   "heard": "I'd be happy to arrange a late check out until two o'clock."
- },
- {
-  "id": "c-front-office-p-v1",
-  "score": 1.0,
-  "text": "We’ve upgraded you to a deluxe room.",
-  "heard": "We've upgraded you to a deluxe room."
  },
  {
   "id": "c-front-office-p-v1m",
@@ -633,7 +627,7 @@
   "id": "c-front-office-r-s0",
   "score": 1.0,
   "text": "I completely understand your frustration, and I’d like to put this right.",
-  "heard": "I completely understand your frustration, and I'd like to put this right."
+  "heard": "I completely understand your frustration and I'd like to put this right."
  },
  {
   "id": "c-front-office-r-s2",
@@ -687,7 +681,7 @@
   "id": "c-front-office-r-g",
   "score": 1.0,
   "text": "Senior hosts soften direct statements. Use past forms and modal verbs: I was wondering if, It might be best to, Would it be convenient if. They sound considerate, never uncertain.",
-  "heard": "Senior hosts soften direct statements use past forms and modal verbs. I was wondering if it might be best to, would it be convenient if they sound considerate, never uncertain."
+  "heard": "Senior hosts soften direct statements use past forms and modal verbs. I was wondering if it might be best to would it be convenient if they sound considerate never uncertain."
  },
  {
   "id": "c-front-office-r-g0",
@@ -706,6 +700,12 @@
   "score": 1.0,
   "text": "I’m afraid we’re fully booked this evening.",
   "heard": "I'm afraid we're fully booked this evening."
+ },
+ {
+  "id": "c-front-office-r-r0",
+  "score": 1.0,
+  "text": "There’s a minibar charge here. I never touched the minibar.",
+  "heard": "There's a minibar charge here. I never touched the minibar."
  },
  {
   "id": "c-front-office-r-r0a",
@@ -982,12 +982,6 @@
   "score": 1.0,
   "text": "I noticed you enjoy green tea, so I’ve added a little more.",
   "heard": "I noticed you enjoy green tea, so I've added a little more."
- },
- {
-  "id": "c-housekeeping-r-r0",
-  "score": 1.0,
-  "text": "I know it’s late, but could someone press a dress for an event in the morning?",
-  "heard": "I know it's late, but could someone press a dress for an event in the morning?"
  },
  {
   "id": "c-housekeeping-r-r1a",
@@ -1419,7 +1413,7 @@
   "id": "c-bar-lounge-p-s0",
   "score": 1.0,
   "text": "Our signature cocktail is inspired by the original Peacock Alley.",
-  "heard": "Our signature cocktail is inspired by the original Peacock Alley."
+  "heard": "Our signature cocktail is inspired by the original Peacock alley."
  },
  {
   "id": "c-bar-lounge-p-s1",
@@ -1614,12 +1608,6 @@
   "heard": "Good to be back. It's been a long week."
  },
  {
-  "id": "c-bar-lounge-r-r0a",
-  "score": 1.0,
-  "text": "Welcome back, Ms. Laurent. It’s lovely to see you. Your usual, or shall I surprise you?",
-  "heard": "Welcome back, Ms. Laurent. It's lovely to see you. Your usual, or shall I surprise you?"
- },
- {
   "id": "c-bar-lounge-r-r1",
   "score": 1.0,
   "text": "Surprise me. Something light.",
@@ -1629,7 +1617,7 @@
   "id": "c-bar-lounge-r-r1a",
   "score": 1.0,
   "text": "Then let me make you a spritz with blood orange; it’s bright and not too sweet.",
-  "heard": "Then let me make you a spritz with blood orange. It's bright and not too sweet."
+  "heard": "then let me make you a spritz with blood orange. It's bright and not too sweet."
  },
  {
   "id": "c-bar-lounge-r-r2",
@@ -1684,12 +1672,6 @@
   "score": 1.0,
   "text": "Shall I open the umbrella for you?",
   "heard": "Shall I open the umbrella for you?"
- },
- {
-  "id": "c-pool-beach-f-v2m",
-  "score": 1.0,
-  "text": "The lifeguard is on duty until six o’clock.",
-  "heard": "The lifeguard is on duty until six o'clock."
  },
  {
   "id": "c-pool-beach-f-g",
@@ -1989,7 +1971,7 @@
   "id": "c-service-language-f-g2",
   "score": 1.0,
   "text": "Have a lovely evening, Ms. Chen.",
-  "heard": "Have a lovely evening Ms. Chen."
+  "heard": "Have a lovely evening, Ms. Chen."
  },
  {
   "id": "c-service-language-f-r0a",
@@ -2178,6 +2160,30 @@
   "heard": "That falls well short of what you should expect from us."
  },
  {
+  "id": "c-service-language-r-g0",
+  "score": 1.0,
+  "text": "I can see why that was frustrating, and I understand.",
+  "heard": "I can see why that was frustrating and I understand."
+ },
+ {
+  "id": "c-service-language-r-g1",
+  "score": 1.0,
+  "text": "I’m truly sorry your dish arrived cold.",
+  "heard": "I'm truly sorry your dish arrived cold."
+ },
+ {
+  "id": "c-service-language-r-g2",
+  "score": 1.0,
+  "text": "Everything is now taken care of. Thank you for your patience.",
+  "heard": "Everything is now taken care of. Thank you for your patience."
+ },
+ {
+  "id": "c-service-language-r-r0a",
+  "score": 1.0,
+  "text": "I’m truly sorry. That falls well short of what you should expect. May we speak in the lounge, where it’s quieter?",
+  "heard": "I'm truly sorry. That falls well short of what you should expect. May we speak in the lounge where it's quieter?"
+ },
+ {
   "id": "c-service-language-r-r1",
   "score": 1.0,
   "text": "I have a big presentation today.",
@@ -2262,12 +2268,6 @@
   "heard": "Hi, I booked a room for two nights, but I'd like to stay one more."
  },
  {
-  "id": "p-b1-3-1",
-  "score": 1.0,
-  "text": "Let me check. Yes, we have availability, but the rate is a little higher on Friday.",
-  "heard": "Let me check. Yes, we have availability, but the rate is a little higher on Friday."
- },
- {
   "id": "p-b1-4-0",
   "score": 1.0,
   "text": "Is the spa open now?",
@@ -2331,13 +2331,13 @@
   "id": "p-b2-4-1",
   "score": 1.0,
   "text": "I can see that note on your booking. I’m so sorry; we can move you this afternoon.",
-  "heard": "I can see that note on your booking. I'm so sorry, we can move you this afternoon."
+  "heard": "I can see that note on your booking. I'm so sorry. We can move you this afternoon."
  },
  {
   "id": "p-b2-5-0",
   "score": 1.0,
   "text": "We’re thinking of the city tour, but it’s eight hours.",
-  "heard": "We're thinking of the city tour, but it's eight hours."
+  "heard": "We're thinking of the City Tour, but it's eight hours."
  },
  {
   "id": "p-b2-5-2",
