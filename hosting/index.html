@@ -709,6 +709,40 @@ const FORMATS = {
   nuance:['Nuance & idiom','الدلالات والتعابير']
 };
 
+/* Every hotel department a staff member can belong to, and the learning path it starts on */
+const STAFF_DEPTS = [
+  ['front-office','Front Office','المكاتب الأمامية','front-office'],
+  ['reservations','Reservations','الحجوزات','front-office'],
+  ['guest-relations','Guest Relations','علاقات الضيوف','front-office'],
+  ['concierge','Concierge','الكونسيرج','front-office'],
+  ['bell-door','Bell & Door Services','خدمات الحقائب والبوابة','front-office'],
+  ['telephone','Telephone Operators','مركز الاتصالات','front-office'],
+  ['transport','Transportation','النقل','front-office'],
+  ['housekeeping','Housekeeping','التدبير الفندقي','housekeeping'],
+  ['laundry','Laundry','المغسلة','housekeeping'],
+  ['public-areas','Public Areas','المناطق العامة','housekeeping'],
+  ['stewarding','Stewarding','الإشراف على الأواني','housekeeping'],
+  ['restaurants','Restaurants','المطاعم','in-room-dining'],
+  ['in-room-dining','In-Room Dining','الطعام في الغرف','in-room-dining'],
+  ['banquets','Banquets & Events','الحفلات والمناسبات','in-room-dining'],
+  ['kitchen','Kitchen','المطبخ','in-room-dining'],
+  ['bar-lounge','Bar & Lounge','البار والصالة','bar-lounge'],
+  ['spa','Spa & Wellness','السبا والعافية','pool-beach'],
+  ['fitness','Fitness & Recreation','اللياقة والترفيه','pool-beach'],
+  ['pool-beach','Pool & Beach','المسبح والشاطئ','pool-beach'],
+  ['security','Security','الأمن','service-language'],
+  ['engineering','Engineering','الهندسة والصيانة','service-language'],
+  ['sales','Sales & Marketing','المبيعات والتسويق','service-language'],
+  ['revenue','Revenue Management','إدارة الإيرادات','service-language'],
+  ['hr','Human Resources','الموارد البشرية','service-language'],
+  ['finance','Finance','المالية','service-language'],
+  ['it','Information Technology','تقنية المعلومات','service-language'],
+  ['purchasing','Purchasing & Stores','المشتريات والمخازن','service-language'],
+  ['management','Executive Office','الإدارة التنفيذية','service-language'],
+  ['other','Other','أخرى','service-language']
+].map(([id, en, ar, path]) => ({id, name:[en, ar], path}));
+const staffDept = id => STAFF_DEPTS.find(d => d.id === id) || STAFF_DEPTS[STAFF_DEPTS.length - 1];
+
 /* ---- data layer: Firebase (Auth + Firestore) when configured, otherwise this device only ---- */
 const STAFF_DOMAIN = 'staff.hostenglish.app';
 const ADMIN_ID = 'mamgad';
@@ -828,9 +862,9 @@ const ico = (k, cls) => { const s = document.createElementNS('http://www.w3.org/
 const UI = [{
   brand:'Host English', other:'العربية', otherLang:'ar', back:'Back',
   welcome:'Speak with ease', lead:'English for every department, a few minutes a day.',
-  signIn:'Sign in', signUp:'Create account', staffId:'Staff ID', password:'Password', confirm:'Confirm password', fullName:'Full name', dept:'Department',
+  signIn:'Sign in', signUp:'Create my account', authLead:'Enter your staff ID and a password. If this is your first time, we will create your account.', newHere:'This staff ID has no account yet, or the password is not correct. If you are new, confirm your password and tell us your name and department.', tryAgain:'Wrong password? Try again', e_many:'Too many attempts. Please wait a minute and try again.', path:'Learning path', staffId:'Staff ID', password:'Password', confirm:'Confirm password', fullName:'Full name', dept:'Department',
   chooseDept:'Choose your department', go:'Continue', signOut:'Sign out',
-  e_id:'Use 3 to 20 letters or numbers for your staff ID.', e_pw:'Use at least 8 characters for your password.', e_match:'The passwords do not match.', e_name:'Please enter your name.', e_dept:'Please choose your department.',
+  e_id:'Use 3 to 30 letters or numbers for your staff ID.', e_pw:'Use at least 8 characters for your password.', e_match:'The passwords do not match.', e_name:'Please enter your name.', e_dept:'Please choose your department.',
   e_exists:'This staff ID already has an account. Please sign in.', e_bad:'The staff ID or password is not correct.', e_net:'We could not connect. Please check the connection and try again.', e_gen:'Something went wrong. Please try again.',
   goalTitle:'Choose your daily goal', goalLead:'One short lesson a day keeps your streak alive. You can change this later.',
   goals:[['1 lesson a day','About 5 minutes'],['2 lessons a day','About 10 minutes'],['3 lessons a day','About 15 minutes']],
@@ -866,9 +900,9 @@ const UI = [{
 },{
   brand:'إنجليزية المُضيف', other:'English', otherLang:'en', back:'رجوع',
   welcome:'تحدّث بثقة', lead:'الإنجليزية لكل قسم، في دقائق قليلة كل يوم.',
-  signIn:'تسجيل الدخول', signUp:'إنشاء حساب', staffId:'الرقم الوظيفي', password:'كلمة المرور', confirm:'تأكيد كلمة المرور', fullName:'الاسم الكامل', dept:'القسم',
+  signIn:'تسجيل الدخول', signUp:'أنشئ حسابي', authLead:'أدخل رقمك الوظيفي وكلمة مرور. إن كانت هذه أول مرة، فسننشئ حسابك.', newHere:'لا يوجد حساب لهذا الرقم الوظيفي بعد، أو كلمة المرور غير صحيحة. إن كنت جديداً، فأكّد كلمة المرور واكتب اسمك وقسمك.', tryAgain:'كلمة مرور خاطئة؟ حاول مجدداً', e_many:'محاولات كثيرة. انتظر دقيقة ثم حاول مجدداً.', path:'مسار التعلم', staffId:'الرقم الوظيفي', password:'كلمة المرور', confirm:'تأكيد كلمة المرور', fullName:'الاسم الكامل', dept:'القسم',
   chooseDept:'اختر قسمك', go:'متابعة', signOut:'تسجيل الخروج',
-  e_id:'استخدم من 3 إلى 20 حرفاً أو رقماً للرقم الوظيفي.', e_pw:'استخدم 8 أحرف على الأقل لكلمة المرور.', e_match:'كلمتا المرور غير متطابقتين.', e_name:'يُرجى كتابة اسمك.', e_dept:'يُرجى اختيار قسمك.',
+  e_id:'استخدم من 3 إلى 30 حرفاً أو رقماً للرقم الوظيفي.', e_pw:'استخدم 8 أحرف على الأقل لكلمة المرور.', e_match:'كلمتا المرور غير متطابقتين.', e_name:'يُرجى كتابة اسمك.', e_dept:'يُرجى اختيار قسمك.',
   e_exists:'لهذا الرقم الوظيفي حساب بالفعل. يُرجى تسجيل الدخول.', e_bad:'الرقم الوظيفي أو كلمة المرور غير صحيحة.', e_net:'تعذّر الاتصال. تحقق من الشبكة وحاول مجدداً.', e_gen:'حدث خطأ. حاول مجدداً.',
   goalTitle:'اختر هدفك اليومي', goalLead:'درس قصير واحد يومياً يحافظ على سلسلتك. يمكنك تغييره لاحقاً.',
   goals:[['درس واحد يومياً','نحو 5 دقائق'],['درسان يومياً','نحو 10 دقائق'],['3 دروس يومياً','نحو 15 دقيقة']],
@@ -1144,57 +1178,63 @@ function page(nodes, wide){
 }
 
 /* ================= auth ================= */
-function authScreen(mode = 'in'){
+function authScreen(){
   U = null; chrome(); tabs();
   const hero = el('section','hero hero-home'), hw = el('div','wrap'), inn = el('div','hero-in'), frame = el('div','frame');
   const h1 = el('h1', null, T().welcome); frame.append(h1, el('p','lead', T().lead));
   const mbox = el('div','mono-box'); mbox.append(art('mono','mono')); inn.append(frame, mbox); hw.append(inn); hero.append(art('feather-v','art'), hw);
   const sheet = el('div','sheet'), w = el('div','wrap'); w.style.paddingTop = '28px';
-  const sw = el('div','switch');
-  const bIn = btn(null, T().signIn, () => authScreen('in')), bUp = btn(null, T().signUp, () => authScreen('up'));
-  bIn.setAttribute('aria-pressed', String(mode === 'in')); bUp.setAttribute('aria-pressed', String(mode === 'up')); sw.append(bIn, bUp);
   const form = el('form','stack'); form.noValidate = true;
   const field = (lbl, type, name, extra) => { const f = el('div','field'), l = el('label', null, lbl), i = el('input'); i.type = type; i.name = name; i.id = 'f-' + name; l.htmlFor = i.id; Object.assign(i, extra || {}); f.append(l, i); return [f, i]; };
   const [fId, iId] = field(T().staffId, 'text', 'staff', {autocomplete:'username', autocapitalize:'none', spellcheck:false});
-  const parts = [fId]; let iName, iDept, iPw2;
-  if (mode === 'up'){
-    const [fN, n] = field(T().fullName, 'text', 'name', {autocomplete:'name'}); iName = n; parts.push(fN);
-    const fD = el('div','field'), lD = el('label', null, T().dept); iDept = el('select'); iDept.id = 'f-dept'; lD.htmlFor = 'f-dept';
-    const o0 = el('option', null, T().chooseDept); o0.value = ''; iDept.append(o0);
-    DEPTS.forEach(d => { const o = el('option', null, d.name[L]); o.value = d.id; iDept.append(o); });
-    fD.append(lD, iDept); parts.push(fD);
-  }
-  const [fPw, iPw] = field(T().password, 'password', 'pw', {autocomplete: mode === 'up' ? 'new-password' : 'current-password'}); parts.push(fPw);
-  if (mode === 'up'){ const [f2, p2] = field(T().confirm, 'password', 'pw2', {autocomplete:'new-password'}); iPw2 = p2; parts.push(f2); }
+  const [fPw, iPw] = field(T().password, 'password', 'pw', {autocomplete:'current-password'});
+  const intro = el('p', null, T().authLead);
+  /* second stage, shown only for a staff ID that has no account yet */
+  const more = el('div','stack'); more.hidden = true;
+  const [fPw2, iPw2] = field(T().confirm, 'password', 'pw2', {autocomplete:'new-password'});
+  const [fN, iName] = field(T().fullName, 'text', 'name', {autocomplete:'name'});
+  const fD = el('div','field'), lD = el('label', null, T().dept), iDept = el('select'); iDept.id = 'f-dept'; lD.htmlFor = 'f-dept';
+  const o0 = el('option', null, T().chooseDept); o0.value = ''; iDept.append(o0);
+  STAFF_DEPTS.forEach(d => { const o = el('option', null, d.name[L]); o.value = d.id; iDept.append(o); });
+  fD.append(lD, iDept);
+  const newNote = el('p','err', T().newHere);
+  more.append(newNote, fPw2, fN, fD);
   const err = el('p','err'); err.hidden = true; err.setAttribute('role','alert');
-  const submit = el('button','cta primary block', mode === 'up' ? T().signUp : T().signIn); submit.type = 'submit';
-  form.append(...parts, err, submit);
+  const submit = el('button','cta primary block', T().signIn); submit.type = 'submit';
+  const backBtn = btn('textlink', T().tryAgain, () => { stage = 1; more.hidden = true; submit.textContent = T().signIn; err.hidden = true; iPw.value = ''; iPw.focus(); });
+  backBtn.hidden = true;
+  form.append(intro, fId, fPw, more, err, submit, backBtn);
+  let stage = 1;
+  const fail = m => { err.textContent = m; err.hidden = false; enter(err); };
   form.addEventListener('submit', async e => {
     e.preventDefault(); err.hidden = true;
     const id = iId.value.trim(), pw = iPw.value;
-    const fail = m => { err.textContent = m; err.hidden = false; enter(err); };
-    if (!/^[A-Za-z0-9]{3,20}$/.test(id)) return fail(T().e_id);
-    if (mode === 'up'){
-      if (!iName.value.trim()) return fail(T().e_name);
-      if (!iDept.value) return fail(T().e_dept);
-      if (pw.length < 8) return fail(T().e_pw);
-      if (pw !== iPw2.value) return fail(T().e_match);
-    }
+    if (!/^[A-Za-z0-9._-]{3,30}$/.test(id)) return fail(T().e_id);
+    if (!pw) return fail(T().e_pw);
     submit.disabled = true;
     try {
-      if (mode === 'up') await Store.signUp(id, pw, iName.value.trim(), iDept.value);
-      else await Store.signIn(id, pw);
-      if (Store.mode === 'local') boot();
-    } catch (x) {
-      const c = x.code || '';
-      fail(/already-in-use/.test(c) ? T().e_exists : /invalid|wrong-password|user-not-found/.test(c) ? T().e_bad : /network/.test(c) ? T().e_net : /weak-password/.test(c) ? T().e_pw : T().e_gen);
-    }
-    submit.disabled = false;
+      if (stage === 1){
+        try { await Store.signIn(id, pw); if (Store.mode === 'local') boot(); }
+        catch (x) {
+          const c = x.code || '';
+          if (/invalid|wrong-password|user-not-found/.test(c)){
+            stage = 2; more.hidden = false; backBtn.hidden = false; submit.textContent = T().signUp; iPw2.focus(); enter(more.children);
+          } else fail(/network/.test(c) ? T().e_net : /too-many/.test(c) ? T().e_many : T().e_gen);
+        }
+      } else {
+        if (pw.length < 8) { submit.disabled = false; return fail(T().e_pw); }
+        if (pw !== iPw2.value) { submit.disabled = false; return fail(T().e_match); }
+        if (!iName.value.trim()) { submit.disabled = false; return fail(T().e_name); }
+        if (!iDept.value) { submit.disabled = false; return fail(T().e_dept); }
+        try { await Store.signUp(id, pw, iName.value.trim(), iDept.value); if (Store.mode === 'local') boot(); }
+        catch (x) { const c = x.code || ''; fail(/already-in-use/.test(c) ? T().e_bad : /network/.test(c) ? T().e_net : /weak-password/.test(c) ? T().e_pw : T().e_gen); }
+      }
+    } finally { submit.disabled = false; }
   });
-  w.append(sw, form);
+  w.append(form);
   if (Store.mode === 'local') w.append(el('p','foot', T().localNote));
   sheet.append(w); app.replaceChildren(hero, sheet);
-  riseTitle(h1, .1); enter([sw, ...form.children]);
+  riseTitle(h1, .1); enter(form.children);
 }
 
 /* ================= onboarding ================= */
@@ -1230,7 +1270,7 @@ function unitState(d, ti){
 let openPop = null;
 function learn(){
   if (U.level == null && !U.placed) return levelScreen();
-  const dId = viewDept || U.dept, d = DEPTS.find(x => x.id === dId) || DEPTS[0];
+  const dId = viewDept || staffDept(U.dept).path, d = DEPTS.find(x => x.id === dId) || DEPTS[0];
   const top = el('div','stack');
   /* today card: daily goal ring + streak */
   const td = el('div','today'), ring = el('div','ring'), done = lessonsToday(), goal = U.goal || 1, s = effectiveStreak(U);
@@ -1243,7 +1283,7 @@ function learn(){
   /* department chips */
   const row = el('div','depts-row');
   DEPTS.forEach(x => { const b = btn('topic annotation', x.name[L], () => { viewDept = x.id; learn(); }); b.setAttribute('aria-pressed', String(x.id === d.id)); row.append(b); });
-  top.append(row);
+  top.append(el('p','annotation muted', T().path), row);
   const units = el('div','stack');
   let currentFound = false, currentNode = null;
   TRACKS.forEach((tr, ti) => {
@@ -1512,7 +1552,7 @@ async function leaderboard(){
   const ul = el('ul','lb');
   rows.slice(0, 50).forEach((r, i) => {
     const li = el('li', (r.uid === UID ? 'me ' : '') + (i < 3 && r.score > 0 ? 'top' : '')), nm = el('span','nm');
-    nm.append(el('b', null, r.uid === UID ? r.name + ' (' + T().you + ')' : r.name), el('span','annotation muted', (DEPTS.find(x => x.id === r.dept) || {name:['','']}).name[L] + (r.streak ? ' · ' + T().streakDays(r.streak) : '')));
+    nm.append(el('b', null, r.uid === UID ? r.name + ' (' + T().you + ')' : r.name), el('span','annotation muted', staffDept(r.dept).name[L] + (r.streak ? ' · ' + T().streakDays(r.streak) : '')));
     const x = el('span','x', r.score + ' XP'); x.dir = 'ltr';
     li.append(el('span','r', String(i + 1)), nm, x); ul.append(li);
   });
@@ -1537,7 +1577,7 @@ function watch(){
 /* ================= profile ================= */
 function profile(){
   const s = effectiveStreak(U), head = el('div','stack');
-  const h = el('div','unit-head'), ht = el('div'); ht.append(el('span','annotation', U.staffId), el('h2', null, U.name), el('p','muted', (DEPTS.find(x => x.id === U.dept) || DEPTS[0]).name[L] + (U.level != null ? ' · ' + LEVELS[U.level] : ''))); h.append(ht, art(ART[U.dept] || 'spirit','art')); head.append(h);
+  const h = el('div','unit-head'), ht = el('div'); ht.append(el('span','annotation', U.staffId), el('h2', null, U.name), el('p','muted', staffDept(U.dept).name[L] + (U.level != null ? ' · ' + LEVELS[U.level] : ''))); h.append(ht, art(ART[staffDept(U.dept).path] || 'spirit','art')); head.append(h);
   const k = el('div','prof');
   [[U.xp, T().totalXp], [s, T().streak], [U.best || 0, T().bestStreak], [lessonsDone(U), T().lessonsDone], [U.level != null ? LEVELS[U.level] : '-', T().levelL], [U.freezes || 0, T().freezes]].forEach(([n, l], i) => { const x = el('div','kpi' + (i === 1 ? ' p' : '')), num = el('span','n', String(n)); num.dir = 'ltr'; x.append(num, el('span','annotation', l)); k.append(x); });
   head.append(k, el('p','muted', T().freezeNote));
@@ -1561,7 +1601,7 @@ function profile(){
   const lvSel = el('select'); lvSel.style.cssText = 'font:inherit;height:52px;border:1px solid var(--ink);padding:0 12px;border-radius:0;background:var(--surface)';
   const o0 = el('option', null, T().changeLevel); o0.value = ''; lvSel.append(o0); LEVELS.forEach((lv,i) => { const o = el('option', null, lv + ' · ' + T().levelNames[lv]); o.value = i; lvSel.append(o); });
   lvSel.addEventListener('change', async () => { if (lvSel.value === '') return; U.level = +lvSel.value; await save(); profile(); });
-  st.append(label(T().settings), el('p','annotation', T().dailyGoal), gsw, btn('cta block', T().retake, () => placement()), lvSel, btn('cta block', T().signOut, async () => { await Store.signOut(); UID = null; U = null; authScreen('in'); }));
+  st.append(label(T().settings), el('p','annotation', T().dailyGoal), gsw, btn('cta block', T().retake, () => placement()), lvSel, btn('cta block', T().signOut, async () => { await Store.signOut(); UID = null; U = null; authScreen(); }));
   page([head, ch, act, bw, st]);
   enter([...k.children]); anim(() => { G.from(grid.children, {autoAlpha:0, scale:.8, duration:.6, ease:'back.out(1.5)', stagger:.04, scrollTrigger:{trigger:grid, start:'top 90%', once:true}}); G.from(mi, {scaleX:0, duration:1.4, ease:EASE_SOFT}); });
 }
@@ -1579,8 +1619,8 @@ async function admin(){
   const kp = [[users.length, T().staff], [users.filter(u => (u.lastSeen || 0) >= d7).length, T().active7], [lessonEv.length, T().lessons], [Math.round(avg(lessonEv.map(e => e.score || 0)) * 100) + '%', T().avgScore], [Math.round(avg(users.map(u => effectiveStreak(u))) * 10) / 10, T().avgStreak], [users.filter(u => u.placed).length, T().placedN]];
   const kpis = el('div','kpis'); kp.forEach(([n,l], i) => { const x = el('div','kpi' + (i === 0 ? ' p' : '')), num = el('span','n', String(n)); num.dir = 'ltr'; x.append(num, el('span','annotation', l)); kpis.append(x); });
   /* by department */
-  const deptBox = el('div','bars'), maxD = Math.max(1, ...DEPTS.map(d => users.filter(u => u.dept === d.id).length));
-  DEPTS.forEach(d => { const us = users.filter(u => u.dept === d.id), n = us.length, row = el('div','row'), tr = el('span','track'), i = el('i'); i.style.width = (n / maxD * 100) + '%'; tr.append(i); row.append(el('span', null, d.name[L]), tr, el('span', null, String(n))); deptBox.append(row); });
+  const deptBox = el('div','bars'), maxD = Math.max(1, ...STAFF_DEPTS.map(d => users.filter(u => u.dept === d.id).length));
+  STAFF_DEPTS.filter(d => users.some(u => u.dept === d.id)).forEach(d => { const us = users.filter(u => u.dept === d.id), n = us.length, row = el('div','row'), tr = el('span','track'), i = el('i'); i.style.width = (n / maxD * 100) + '%'; tr.append(i); row.append(el('span', null, d.name[L]), tr, el('span', null, String(n))); deptBox.append(row); });
   /* levels */
   const lvBox = el('div','bars'), lvCounts = LEVELS.map((_, i) => users.filter(u => u.level === i).length), maxL = Math.max(1, ...lvCounts);
   LEVELS.forEach((lv, i) => { const row = el('div','row'), tr = el('span','track'), b = el('i'); b.style.width = (lvCounts[i] / maxL * 100) + '%'; tr.append(b); row.append(el('span', null, lv + ' · ' + T().levelNames[lv]), tr, el('span', null, String(lvCounts[i]))); lvBox.append(row); });
@@ -1592,10 +1632,10 @@ async function admin(){
   /* staff table */
   const filters = el('div','filters'), q = el('input'), sel = el('select');
   q.type = 'search'; q.placeholder = T().search; q.value = adm.q; q.setAttribute('aria-label', T().search);
-  const o0 = el('option', null, T().allDepts); o0.value = ''; sel.append(o0); DEPTS.forEach(d => { const o = el('option', null, d.name[L]); o.value = d.id; if (adm.dept === d.id) o.selected = true; sel.append(o); });
+  const o0 = el('option', null, T().allDepts); o0.value = ''; sel.append(o0); STAFF_DEPTS.forEach(d => { const o = el('option', null, d.name[L]); o.value = d.id; if (adm.dept === d.id) o.selected = true; sel.append(o); });
   filters.append(q, sel);
   const tableBox = el('div','table');
-  const rowsOf = () => users.map(u => { const sc = Object.values(u.done || {}); return {staffId:u.staffId, name:u.name, dept:(DEPTS.find(d => d.id === u.dept) || {name:['','']}).name[0], level:u.level != null ? LEVELS[u.level] : '', xp:u.xp || 0, weekXp:u.week === weekKey() ? u.weekXp || 0 : 0, streak:effectiveStreak(u), best:u.best || 0, lessons:sc.length, avg:sc.length ? Math.round(avg(sc) * 100) : 0, badges:(u.badges || []).length, last:u.lastDay || '', created:u.createdAt ? dayKey(new Date(u.createdAt)) : '', _d:u.dept}; });
+  const rowsOf = () => users.map(u => { const sc = Object.values(u.done || {}); return {staffId:u.staffId, name:u.name, dept:staffDept(u.dept).name[0], level:u.level != null ? LEVELS[u.level] : '', xp:u.xp || 0, weekXp:u.week === weekKey() ? u.weekXp || 0 : 0, streak:effectiveStreak(u), best:u.best || 0, lessons:sc.length, avg:sc.length ? Math.round(avg(sc) * 100) : 0, badges:(u.badges || []).length, last:u.lastDay || '', created:u.createdAt ? dayKey(new Date(u.createdAt)) : '', _d:u.dept}; });
   const cols2 = [['staffId',T().staffId],['name',T().fullName],['dept',T().dept],['level',T().levelL],['xp','XP',1],['weekXp',T().thisWeek,1],['streak',T().streak,1],['best',T().bestStreak,1],['lessons',T().lessonsDone,1],['avg',T().avgScore + ' %',1],['badges',T().badgesT,1],['last',T().lastActive]];
   const drawTable = () => {
     let rows = rowsOf().filter(r => (!adm.dept || r._d === adm.dept) && (!adm.q || (r.name + ' ' + r.staffId).toLowerCase().includes(adm.q.toLowerCase())));
@@ -1620,14 +1660,14 @@ async function admin(){
 /* ================= router ================= */
 function route(){
   stopAll(); openPop = null;
-  if (!U) return authScreen('in');
+  if (!U) return authScreen();
   const h = location.hash.replace('#','');
   tab = ['learn','board','watch','me','admin'].includes(h) ? h : 'learn';
   if (tab === 'board') leaderboard(); else if (tab === 'watch') watch(); else if (tab === 'me') profile(); else if (tab === 'admin') admin(); else learn();
 }
 async function boot(){
   Store.onAuth(async au => {
-    if (!au){ UID = null; U = null; authScreen('in'); return; }
+    if (!au){ UID = null; U = null; authScreen(); return; }
     UID = au.uid;
     try { U = await Store.getUser(UID); } catch (e) { U = null; }
     if (!U){ app.replaceChildren(el('p','wrap', T().loading)); setTimeout(async () => { U = await Store.getUser(UID); if (U) start(); }, 800); return; }
@@ -1640,7 +1680,7 @@ function start(){
   if (!U.goalSet){ U.goalSet = true; goalScreen(() => route()); return; }
   route();
 }
-langBtn.addEventListener('click', () => { L = L ? 0 : 1; try { localStorage.setItem('he-lang', L ? 'ar' : 'en'); } catch (e) {} if (U) route(); else authScreen('in'); });
+langBtn.addEventListener('click', () => { L = L ? 0 : 1; try { localStorage.setItem('he-lang', L ? 'ar' : 'en'); } catch (e) {} if (U) route(); else authScreen(); });
 window.addEventListener('hashchange', () => { if (U) route(); });
 document.addEventListener('click', e => { if (openPop && !e.target.closest('.pop') && !e.target.closest('.node')){ openPop.remove(); openPop = null; } });
 (async () => { chrome(); app.replaceChildren(el('p','wrap', T().loading)); try { await Store.init(); } catch (e) { console.error(e); } boot(); })();
