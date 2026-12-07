@@ -2006,5 +2006,57 @@
     "expected": 3.69
    }
   ]
+ },
+ {
+  "batch": "fix",
+  "n": 100,
+  "ok": true,
+  "dur": 43.2,
+  "pauses": 11,
+  "shortestCut": 2.36,
+  "longestUncut": 0.77,
+  "clips": [
+   {
+    "id": "c-front-office-f-r1a",
+    "secs": 3.33,
+    "expected": 4.33
+   },
+   {
+    "id": "c-front-office-p-s0",
+    "secs": 3.35,
+    "expected": 4.17
+   },
+   {
+    "id": "c-front-office-p-s1",
+    "secs": 4.01,
+    "expected": 4.33
+   },
+   {
+    "id": "c-service-language-r-g0",
+    "secs": 3.27,
+    "expected": 4.25
+   },
+   {
+    "id": "c-service-language-r-g1",
+    "secs": 2.91,
+    "expected": 3.13
+   },
+   {
+    "id": "c-service-language-r-g2",
+    "secs": 4.15,
+    "expected": 4.9
+   },
+   {
+    "id": "c-service-language-r-r0a",
+    "secs": 7.82,
+    "expected": 9.07
+   }
+  ]
+ },
+ {
+  "batch": "fix",
+  "n": 101,
+  "ok": false,
+  "error": "Cannot read properties of undefined (reading 'end')"
  }
 ]
