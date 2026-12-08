@@ -325,6 +325,37 @@ svg.art{display:block;fill:currentColor;color:var(--peacock)}
 .gap-line{font-size:22px;line-height:1.7}
 .blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--peacock);text-align:center;color:var(--peacock)}
 
+/* Bello & milestones */
+.buddy{display:block;flex:none}
+.buddy.tap{cursor:pointer}
+.modal .buddy .b-dome,.foot.good .buddy .b-dome,.today-card.dark .buddy .b-dome,.hero-card .buddy .b-dome,.pop .buddy .b-dome{stroke:#fff;stroke-width:2.5}
+.modal .buddy .b-arm path,.foot.good .buddy .b-arm path,.hero-card .buddy .b-arm path{stroke:#fff}
+.modal .buddy .b-shadow,.foot.good .buddy .b-shadow{fill:rgba(255,255,255,.2)}
+.modal .buddy .b-zzz{fill:#fff}
+.buddy-row{display:flex;align-items:flex-end;gap:14px}
+.bubble.speech{flex:1;min-height:64px;font-size:18px;position:relative;margin-bottom:22px}
+.bubble.speech::before{content:"";position:absolute;inset-inline-start:-7px;bottom:14px;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--ink);border-bottom:1px solid var(--ink);transform:rotate(45deg)}
+:root[dir="rtl"] .bubble.speech::before{transform:rotate(-135deg)}
+.fb{align-items:center}
+.fb .fb-buddy{margin-inline-start:auto}
+.mile-prog{height:8px;background:rgba(255,255,255,.25);position:relative}
+.mile-prog i{position:absolute;inset:0 auto 0 0;background:#C9A86A}
+:root[dir="rtl"] .mile-prog i{inset:0 0 0 auto}
+.week-banner{align-self:stretch;margin:10px 4px 6px;background:var(--peacock);color:var(--on-peacock);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;outline:1px solid var(--peacock);outline-offset:4px}
+.week-banner h2{font-size:19px}
+.week-banner svg.art{color:var(--on-peacock)}
+.week-banner.ahead{background:var(--stone);color:var(--soft);outline-color:var(--rule)}
+.week-banner.ahead svg.art{color:var(--faint)}
+.mile{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;z-index:2;margin:6px 0}
+.medal{width:86px;height:86px;border-radius:50%!important;background:var(--surface);border:2px solid var(--faint);outline:1px dashed var(--faint);outline-offset:5px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:26px;font-weight:300;color:var(--faint);cursor:pointer}
+.mile.got .medal{background:#C9A86A;border-color:#a8874c;outline:1px solid #C9A86A;color:#fff}
+.modal .medal{width:110px;height:110px;font-size:36px;background:#C9A86A;border-color:#fff;outline:1px solid #fff;color:#fff}
+.mile .cap{color:var(--soft)}
+.mile.got .cap{color:#a8874c}
+.nwrap .here{position:absolute;inset-inline-start:calc(100% + 12px);top:4px}
+.nwrap .deco{opacity:.35;top:0;pointer-events:none}
+.buddy.tap{outline:none}.buddy.tap:focus-visible{outline:2px solid var(--peacock);outline-offset:4px}
+
 </style>
 </head>
 <body>
@@ -1659,7 +1690,7 @@ function runLesson(d, tr, n, practice, opts){
       txt.append(el('h3', null, ok ? pick(T().good) : (it.type === 'repeat' && score >= .4 ? T().nearly : T().wrongT)));
       if (!ok && /build|respond|drill/.test(it.type)) txt.append(el('p','fbt', T().wrong));
       extra.forEach(x => txt.append(x));
-      fb.append(badge, txt);
+      fb.append(badge, txt); const bd = mascot(ok ? 'cheer' : 'sad', 58); bd.classList.add('fb-buddy'); fb.append(bd); setTimeout(() => idle(bd), 50);
       if (it.type === 'respond' || it.type === 'drill' || (it.type === 'choose' && ok)){ const m = it.type === 'respond' ? it.v.model : it.type === 'drill' ? it.dr.model : it.nd.ok; setTimeout(() => playClip(m, RATE), 250); }
       const next = btn('btn block' + (ok ? '' : ' red'), T().cont, () => {
         pos++; R.setBar(passed / scored);
@@ -2122,53 +2153,80 @@ async function learn(){
   if (U.level == null && !U.placed) return levelScreen();
   const w = page([el('p','muted', T().loading)]);
   let rows = []; try { rows = await Store.board(); } catch (e) { console.warn(e); }
-  w.replaceChildren();
   const seq = seqOf(U), P = perDay(U), total = Math.ceil(seq.length / P), cur = cursorOf(U), finished = cur >= seq.length;
+  const daysDone = Math.floor(cur / P);
+  if (await checkMilestones(daysDone)) chrome(true);
+  w.replaceChildren();
   const today = dayIndexOf(U, total), mine = {uid:UID, name:U.name, staffId:U.staffId, dept:U.dept, xp:U.xp, streak:effectiveStreak(U), cur, goal:U.goal};
   const people = rows.filter(r => r.uid !== UID).concat([mine]);
   const ahead = people.filter(p => p.uid !== UID && (p.cur || 0) > cur).length;
+  const nextK = Math.floor(daysDone / MILE_EVERY) + 1, nextMileDays = nextK * MILE_EVERY - daysDone;
 
+  /* Bello's corner */
+  const buddyRow = el('section','buddy-row'), bello = mascot(belloMood(), 92), bub = el('div','bubble speech');
+  bello.classList.add('tap'); bello.setAttribute('tabindex','0'); bello.setAttribute('role','button');
+  buddyRow.append(bello, bub); w.append(buddyRow);
+  setTimeout(() => { belloSay(bello, bub, belloLine(ahead, nextMileDays, mileName(nextK))); idle(bello); }, 250);
+  const poke = () => { belloPoke(bello); belloSay(bello, bub, pick(X2('tips'))); };
+  bello.addEventListener('click', poke); bello.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); poke(); } });
+
+  /* today card */
   const card = el('section','today-card dark');
   const top = el('div','row'); top.style.justifyContent = 'space-between';
-  top.append(el('p','cap', S2('dayOf')(today + 1, total)), el('p','cap', S2('commit')(T().goals[(U.goal || 2) - 1][0])));
+  top.append(el('p','cap', S2('dayOf')(today + 1, total)), el('p','cap', S2('commit')(T().goals[(U.goal || 1) - 1][0])));
   card.append(top);
-  if (!finished){
-    const nx = seq[cur];
-    card.append(el('p','cap', S2('nextTask')), en('h2', null, itemTitle(nx)), btn('btn white block', S2('start2'), () => startItem(nx)));
-  } else card.append(el('p', null, S2('courseDone')));
-  card.append(el('p','cap', S2('rankNow')(ahead + 1, people.length)));
+  if (!finished){ const nx = seq[cur]; card.append(el('p','cap', S2('nextTask')), en('h2', null, itemTitle(nx)), btn('btn white block', S2('start2'), () => startItem(nx))); }
+  else card.append(el('p', null, S2('courseDone')));
+  const prog = el('div','mile-prog'), pf = el('i'); pf.style.width = Math.round(((daysDone % MILE_EVERY) / MILE_EVERY) * 100) + '%'; prog.append(pf);
+  card.append(el('p','cap', X2('mileNext')(nextMileDays, mileName(nextK))), prog, el('p','cap', S2('rankNow')(ahead + 1, people.length) + ' · ' + S2('multLbl')(streakMult(effectiveStreak(U)))));
   w.append(card);
-  const multNow = streakMult(effectiveStreak(U));
-  const multLine = el('p','cap muted', S2('multLbl')(multNow)); w.append(multLine);
 
-  w.append(el('h2', null, S2('yourMap')), el('p','muted', S2('mapHint')));
+  /* the map: week banners, day stops, milestone medals, scenery */
   const pathBox = el('div','path');
   for (let k = 0; k < total; k++){
+    if (k % MILE_EVERY === 0){
+      const wkN = k / MILE_EVERY + 1, ban = el('div','week-banner' + (k > today ? ' ahead' : ''));
+      const t = el('div'); t.append(el('p','cap', X2('mileWeek')(wkN)), el('h2', null, mileName(wkN)));
+      ban.append(t, brandArt(MILE_ART[(wkN - 1) % MILE_ART.length], 56)); pathBox.append(ban);
+    }
     const done = cur >= Math.min(seq.length, (k + 1) * P), isCur = !finished && k === today, locked = !done && !isCur;
     const dx = Math.round(Math.sin(k * .9) * 70) * (L ? -1 : 1);
     const wrap = el('div','nwrap'); wrap.style.transform = 'translateX(' + dx + 'px)';
-    if (isCur){ const tip = el('div','start-tip', S2('start2')); tip.style.color = 'var(--on-peacock)'; wrap.append(tip); }
+    if (isCur){ const tip = el('div','start-tip', S2('start2')); wrap.append(tip); }
     const n = btn('node' + (done ? ' done' : '') + (isCur ? ' cur' : '') + (locked ? ' locked' : ''));
     n.append(el('span', null, String(k + 1))); n.setAttribute('aria-label', S2('dayOf')(k + 1, total) + (done ? ' ✓' : ''));
     n.addEventListener('click', () => dayDetail(k, P, seq));
     wrap.append(n);
-    const here = people.filter(p => Math.min(total - 1, Math.floor((p.cur || 0) / P)) === k);
-    if (here.length){
+    if (isCur){ const me = mascot('wave', 54); me.classList.add('here'); wrap.append(me); setTimeout(() => idle(me), 300); }
+    const here = people.filter(p => Math.min(total - 1, Math.floor((p.cur || 0) / P)) === k && p.uid !== UID);
+    if (here.length || (k === today && !isCur)){
       const av = el('div','dayav');
-      here.slice(0, 5).forEach(p => av.append(miniAv(p.name || p.staffId, p.uid === UID)));
+      if (k === today && !isCur) av.append(miniAv(U.name || U.staffId, true));
+      here.slice(0, 5).forEach(p => av.append(miniAv(p.name || p.staffId, false)));
       if (here.length > 5) av.append(el('span','cap', '+' + (here.length - 5)));
       wrap.append(av);
     }
     pathBox.append(wrap);
+    if ((k + 1) % MILE_EVERY === 0){
+      const kk = (k + 1) / MILE_EVERY, got = !!(U.miles || {})[kk];
+      const mw = el('div','mile' + (got ? ' got' : ''));
+      const medal = el('button','medal'); medal.type = 'button'; medal.append(el('span', null, String(k + 1)));
+      medal.addEventListener('click', () => sheet([el('p','cap muted', X2('mileWeek')(kk)), el('h2', null, mileName(kk)), brandArt(MILE_ART[(kk - 1) % MILE_ART.length], 120), el('p','muted', got ? X2('mileDone') + ' · ' + X2('mileReward')(mileGems(kk)) : X2('mileNext')(Math.max(0, k + 1 - daysDone), mileName(kk)) + ' · ' + X2('mileReward')(mileGems(kk))), btn('btn ghost block', T().cont, closeSheet)]));
+      mw.append(medal, el('p','cap', mileName(kk))); pathBox.append(mw);
+    } else if (k % 3 === 1){
+      const deco = brandArt(['bell','knob','clock','spirit','chandelier','feather-v'][k % 6], 60); deco.classList.add('deco');
+      deco.style.cssText += ';position:absolute;top:0;' + (dx > 0 ? 'right:calc(100% + 40px)' : 'left:calc(100% + 40px)'); wrap.append(deco);
+    }
   }
-  w.append(pathBox);
-  popIn([...pathBox.children].slice(0, 12), {stagger:.03});
-  /* leaderboard snapshot under the map */
+  w.append(el('h2', null, S2('yourMap')), el('p','muted', S2('mapHint')), pathBox);
+  popIn([...pathBox.children].slice(0, 14), {stagger:.03});
+  anim(() => { const m = pathBox.querySelector('.mile:not(.got) .medal'); if (m) G.to(m, {scale:1.06, duration:.9, yoyo:true, repeat:-1, ease:'sine.inOut'}); });
   const sum = el('div','card'); sum.append(el('h2', null, S2('rankXp')));
   const top5 = people.slice().sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 5);
   const ul = el('ul','lb'); top5.forEach((p, i) => { const li = el('li', p.uid === UID ? 'me' : null); li.append(el('span','rk', String(i + 1)), miniAv(p.name || p.staffId, p.uid === UID), el('span','nm', (p.name || p.staffId) + (p.uid === UID ? ' · ' + S2('youLbl') : '')), el('span','xp', (p.xp || 0) + ' ' + S2('xpLbl'))); ul.append(li); });
-  sum.append(ul); w.append(sum);
-  w.append(btn('link', S2('rankXp') + ' →', () => go('ranks')));
+  sum.append(ul); w.append(sum, btn('link', S2('rankXp') + ' →', () => go('ranks')));
+  const cn = pathBox.querySelector('.node.cur');
+  if (cn && today > 2) setTimeout(() => { const y = cn.getBoundingClientRect().top + window.scrollY - window.innerHeight * .45; window.scrollTo({top:y, behavior:reduce ? 'auto' : 'smooth'}); }, 600);
 }
 function dayDetail(k, P, seq){
   const items = seq.slice(k * P, k * P + P), cur = cursorOf(U), nodes = [el('p','cap muted', S2('dayOf')(k + 1, Math.ceil(seq.length / P))), el('h2', null, S2('dayItems'))];
@@ -2237,6 +2295,160 @@ async function admin(){
     give.disabled = false;
   });
 }
+
+/* ================= Bello: an original concierge-bell companion, drawn in code =================
+   moods: happy, wave, cheer, sad, think, talk, sleep. Every mascot() call in the app now returns Bello. */
+const BELLO = {name:'Bello', ink:'#032165', mid:'#1d3f8f', gold:'#C9A86A', goldDark:'#a8874c', cheek:'#f2a7b0'};
+const MOUTH = {
+  happy:'M53 93 Q60 100 67 93', smile:'M53 93 Q60 100 67 93', open:'M53 92 Q60 104 67 92 Z', sad:'M53 98 Q60 91 67 98', o:'M57 95 a3 3.5 0 1 0 6 0 a3 3.5 0 1 0 -6 0'
+};
+function mascot(mood = 'happy', size = 140){
+  const B = BELLO, sad = mood === 'sad', sleep = mood === 'sleep';
+  const eyes = sleep
+    ? `<path d="M41 84 q7 5 14 0 M65 84 q7 5 14 0" stroke="${B.ink}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    : `<g class="b-eyes"><ellipse cx="48" cy="83" rx="8" ry="9" fill="#fff"/><ellipse cx="72" cy="83" rx="8" ry="9" fill="#fff"/>
+       <g class="b-pupils"><circle cx="49" cy="85" r="4.2" fill="#0b1530"/><circle cx="73" cy="85" r="4.2" fill="#0b1530"/>
+       <circle cx="50.5" cy="83" r="1.5" fill="#fff"/><circle cx="74.5" cy="83" r="1.5" fill="#fff"/></g></g>`;
+  const brows = sad ? `<path d="M40 72 l12 4 M80 72 l-12 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`
+    : mood === 'think' ? `<path d="M40 73 q8 -4 14 0 M66 71 q8 -2 14 2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>` : '';
+  const mouth = sleep ? MOUTH.o : sad ? MOUTH.sad : mood === 'cheer' ? MOUTH.open : mood === 'think' ? MOUTH.o : MOUTH.happy;
+  const armL = mood === 'cheer' ? 'M26 88 Q14 70 12 56' : 'M26 92 Q14 96 12 106';
+  const armR = mood === 'cheer' || mood === 'wave' ? 'M94 88 Q106 70 108 56' : 'M94 92 Q106 96 108 106';
+  const svg = svgEl(`<svg class="pico buddy buddy-${mood}" viewBox="0 0 120 132" width="${size}" height="${Math.round(size * 1.1)}" style="width:${size}px;height:${Math.round(size * 1.1)}px;overflow:visible" role="img" aria-label="${B.name}">
+    <ellipse class="b-shadow" cx="60" cy="126" rx="30" ry="4" fill="rgba(3,33,101,.15)"/>
+    <g class="b-all">
+      <g class="b-feet"><ellipse cx="46" cy="120" rx="9" ry="5" fill="${B.goldDark}"/><ellipse cx="74" cy="120" rx="9" ry="5" fill="${B.goldDark}"/></g>
+      <g class="b-arm b-armL"><path d="${armL}" stroke="${B.ink}" stroke-width="6" fill="none" stroke-linecap="round"/><circle class="b-hand" cx="${armL.split(' ').slice(-2)[0]}" cy="${armL.split(' ').slice(-1)[0]}" r="5" fill="#fff" stroke="${B.ink}" stroke-width="2"/></g>
+      <g class="b-arm b-armR"><path d="${armR}" stroke="${B.ink}" stroke-width="6" fill="none" stroke-linecap="round"/><circle class="b-hand" cx="${armR.split(' ').slice(-2)[0]}" cy="${armR.split(' ').slice(-1)[0]}" r="5" fill="#fff" stroke="${B.ink}" stroke-width="2"/></g>
+      <g class="b-body">
+        <rect x="20" y="102" width="80" height="13" rx="6.5" fill="${B.gold}"/>
+        <rect x="24" y="111" width="72" height="4" rx="2" fill="${B.goldDark}"/>
+        <path class="b-dome" d="M22 103 A38 38 0 0 1 98 103 Z" fill="${B.ink}"/>
+        <path d="M33 92 A28 28 0 0 1 52 70" stroke="rgba(255,255,255,.28)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g class="b-knob"><rect x="56" y="54" width="8" height="12" rx="2" fill="${B.goldDark}"/><ellipse cx="60" cy="53" rx="11" ry="5.5" fill="${B.gold}"/><ellipse cx="57" cy="51.5" rx="4" ry="1.6" fill="rgba(255,255,255,.5)"/></g>
+        <path d="M52 108 l8 -3 l8 3 l-8 3 z" fill="#fff"/><circle cx="60" cy="108" r="2" fill="${B.ink}"/>
+        ${brows}${eyes}
+        <ellipse cx="39" cy="95" rx="5" ry="3" fill="${B.cheek}" opacity=".75"/><ellipse cx="81" cy="95" rx="5" ry="3" fill="${B.cheek}" opacity=".75"/>
+        <path class="b-mouth" d="${mouth}" stroke="#fff" stroke-width="3" fill="${mood === 'cheer' || sleep || mood === 'think' ? '#fff' : 'none'}" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      ${sleep ? '<g class="b-zzz" fill="#032165" font-family="Montserrat,Arial" font-weight="400"><text x="92" y="52" font-size="12">z</text><text x="100" y="40" font-size="15">z</text><text x="108" y="26" font-size="18">Z</text></g>' : ''}
+      ${mood === 'cheer' ? '<g class="b-sparks" fill="#C9A86A"><path d="M14 40 l3 -8 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 z"/><path d="M100 30 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 z"/></g>' : ''}
+    </g></svg>`);
+  svg.dataset.mood = mood;
+  return svg;
+}
+/* motion: each mood has its own loop; all of it stops for reduced motion */
+function idle(sv){
+  if (!sv || !hasG || reduce || !sv.classList || !sv.classList.contains('buddy')) return;
+  const q = s => sv.querySelector(s), qa = s => sv.querySelectorAll(s), mood = sv.dataset.mood;
+  const all = q('.b-all'), eyes = q('.b-eyes'), pupils = q('.b-pupils'), armL = q('.b-armL'), armR = q('.b-armR'), knob = q('.b-knob'), shadow = q('.b-shadow');
+  G.set([armL, armR], {transformOrigin:'50% 0%'}); G.set(armL, {transformOrigin:'100% 30%'}); G.set(armR, {transformOrigin:'0% 30%'});
+  G.set(all, {transformOrigin:'50% 100%'});
+  if (eyes){ G.set(eyes, {transformOrigin:'50% 50%'}); const blink = () => { if (!sv.isConnected) return; G.to(eyes, {scaleY:.08, duration:.07, yoyo:true, repeat:1, onComplete:() => G.delayedCall(2 + Math.random() * 3, blink)}); }; G.delayedCall(1 + Math.random() * 2, blink); }
+  if (mood === 'cheer'){
+    const tl = G.timeline({repeat:-1, repeatDelay:.6});
+    tl.to(all, {scaleY:.88, scaleX:1.06, duration:.12, ease:'power1.in'})
+      .to(all, {y:-22, scaleY:1.06, scaleX:.96, duration:.28, ease:'power2.out'})
+      .to(knob, {y:3, duration:.06, yoyo:true, repeat:1}, '<')
+      .to([armL, armR], {rotation:i => i ? 14 : -14, duration:.14, yoyo:true, repeat:1}, '<')
+      .to(all, {y:0, scaleY:1, scaleX:1, duration:.3, ease:'bounce.out'});
+    G.to(shadow, {scaleX:.7, transformOrigin:'50% 50%', duration:.4, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    const sp = q('.b-sparks'); if (sp) G.to(sp.children, {scale:1.3, opacity:.4, transformOrigin:'50% 50%', duration:.5, yoyo:true, repeat:-1, stagger:.2});
+  } else if (mood === 'wave'){
+    G.to(armR, {rotation:-18, duration:.32, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    G.to(all, {y:-3, duration:1.2, yoyo:true, repeat:-1, ease:'sine.inOut'});
+  } else if (mood === 'sad'){
+    G.to(all, {y:2, scaleY:.97, duration:1.6, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    G.to(pupils, {y:2, duration:1.6, yoyo:true, repeat:-1, ease:'sine.inOut'});
+  } else if (mood === 'think'){
+    G.timeline({repeat:-1, repeatDelay:1}).to(pupils, {x:-2, y:-3, duration:.4}).to(pupils, {x:3, y:-3, duration:.6, delay:.8}).to(pupils, {x:0, y:0, duration:.4, delay:.8});
+    G.to(all, {rotation:-4, duration:1.4, yoyo:true, repeat:-1, ease:'sine.inOut'});
+  } else if (mood === 'sleep'){
+    G.to(all, {scaleY:1.03, duration:1.6, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    const z = q('.b-zzz'); if (z) G.fromTo(z.children, {opacity:0, y:6}, {opacity:1, y:-4, duration:1.2, stagger:.4, repeat:-1});
+  } else {
+    G.to(all, {y:-4, duration:1.3, yoyo:true, repeat:-1, ease:'sine.inOut'});
+    G.to(shadow, {scaleX:.85, transformOrigin:'50% 50%', duration:1.3, yoyo:true, repeat:-1, ease:'sine.inOut'});
+  }
+}
+/* make Bello talk: mouth flaps while the bubble types out */
+function belloSay(sv, bubbleEl, text){
+  bubbleEl.textContent = '';
+  const mouth = sv && sv.querySelector('.b-mouth');
+  if (!hasG || reduce){ bubbleEl.textContent = text; return; }
+  let flap = null;
+  if (mouth){ flap = G.to(mouth, {attr:{d:MOUTH.open}, fill:'#fff', duration:.09, yoyo:true, repeat:-1}); }
+  const o = {n:0};
+  G.to(o, {n:text.length, duration:Math.min(2.2, text.length * .03), ease:'none', onUpdate:() => { bubbleEl.textContent = text.slice(0, Math.round(o.n)); },
+    onComplete:() => { bubbleEl.textContent = text; if (flap){ flap.kill(); G.set(mouth, {attr:{d:MOUTH.happy}, fill:'none'}); } }});
+  G.fromTo(sv.querySelector('.b-all'), {y:0}, {y:-8, duration:.15, yoyo:true, repeat:1, ease:'power2.out'});
+}
+function belloPoke(sv){
+  if (!hasG || reduce || !sv) return;
+  const all = sv.querySelector('.b-all'), knob = sv.querySelector('.b-knob');
+  G.timeline().to(knob, {y:4, duration:.06}).to(knob, {y:0, duration:.2, ease:'back.out(3)'})
+    .fromTo(all, {rotation:0}, {rotation:8, duration:.08, yoyo:true, repeat:3, transformOrigin:'50% 100%'}, 0);
+  try { tone([1568, 2093], .5, 'sine', .02, .08); } catch (e) {}
+}
+
+/* ================= milestones: a hotel landmark at the end of each week ================= */
+Object.assign(UI[0], {
+  mileWeek:n => 'Week ' + n, mileReached:'Milestone reached!', mileReward:g => '+' + g + ' gems', mileNext:(n, name) => n + (n === 1 ? ' day' : ' days') + ' to ' + name, mileDone:'Reached',
+  places:['The Lobby','Concierge Desk','Garden Café','Grand Staircase','The Spa','Ballroom','Pool Terrace','Wine Cellar','Rooftop Lounge','Royal Suite','Clock Tower','Peacock Alley','Presidential Suite','The Penthouse','Hall of Fame','Golden Key'],
+  belloHi:n => 'Hi ' + n + '! I’m Bello, your hotel English buddy. Tap me any time for a tip!',
+  belloRisk:s => 'Your ' + s + '-day streak is waiting! One quick session keeps it alive.',
+  belloStart:'Ready for today? It only takes a couple of minutes.',
+  belloGoal:'Today’s goal is done! Want to get ahead of your colleagues?',
+  belloAhead:n => n + ' colleague' + (n === 1 ? ' is' : 's are') + ' ahead of you on the map. Let’s catch up!',
+  belloTop:'You’re leading the map! Keep going!',
+  tips:['Smile when you speak. Guests can hear it, even on the phone.','Use “May I…?” to sound polite: “May I take your bag?”','Say the guest’s name. “Welcome back, Mr. Ali.”','“Certainly” sounds warmer than “OK”.','Repeat details back: “So that’s two coffees for room 214.”','Don’t say “No problem”. Try “My pleasure”.','If you didn’t understand, say: “Could you repeat that, please?”','Offer, don’t wait: “Would you like some water?”','End with care: “Enjoy your stay!”','Practise one new word with a colleague today.']
+});
+Object.assign(UI[1], {
+  mileWeek:n => 'الأسبوع ' + n, mileReached:'وصلت إلى محطة جديدة!', mileReward:g => '+' + g + ' جوهرة', mileNext:(n, name) => 'متبقٍ ' + n + ' يوم حتى ' + name, mileDone:'تم الوصول',
+  places:['الردهة','مكتب الكونسيرج','مقهى الحديقة','الدرج الكبير','السبا','قاعة الاحتفالات','شرفة المسبح','قبو النبيذ','صالة السطح','الجناح الملكي','برج الساعة','ممر الطاووس','الجناح الرئاسي','البنتهاوس','قاعة المشاهير','المفتاح الذهبي'],
+  belloHi:n => 'أهلاً ' + n + '! أنا بيلّو، رفيقك في إنجليزية الفنادق. اضغط عليّ لنصيحة!',
+  belloRisk:s => 'سلسلتك من ' + s + ' أيام تنتظرك! جلسة قصيرة تحافظ عليها.',
+  belloStart:'جاهز لليوم؟ الأمر يستغرق دقيقتين فقط.',
+  belloGoal:'أنجزت هدف اليوم! هل تريد التقدّم على زملائك؟',
+  belloAhead:n => n + ' من زملائك أمامك على الخريطة. هيا نلحق بهم!',
+  belloTop:'أنت في المقدمة! استمر!',
+  tips:['ابتسم وأنت تتحدث، فالضيف يسمع الابتسامة حتى على الهاتف.','استخدم “May I…?” لتبدو مهذباً.','نادِ الضيف باسمه.','كلمة “Certainly” أدفأ من “OK”.','كرّر التفاصيل للتأكيد.','بدلاً من “No problem” قل “My pleasure”.','إن لم تفهم قل: “Could you repeat that, please?”','بادر بالعرض: “Would you like some water?”','اختم بلطف: “Enjoy your stay!”','تدرّب على كلمة جديدة مع زميل اليوم.']
+});
+const MILE_ART = ['bell', 'knob', 'feather-v', 'clock', 'spirit', 'chandelier'];
+const MILE_EVERY = 7;
+const mileGems = k => 30 + k * 10;
+function mileName(k){ const p = X2('places'); return p[(k - 1) % p.length]; }
+function milestoneCelebrate(k){
+  return new Promise(res => {
+    const art = brandArt(MILE_ART[(k - 1) % MILE_ART.length], 110), b = mascot('cheer', 120);
+    const row = el('div','row'); row.style.cssText = 'justify-content:center;align-items:flex-end;gap:18px'; row.append(art, b);
+    const medal = el('div','medal'); medal.append(el('span', null, String(k * MILE_EVERY)));
+    const m = modal([medal, el('p','cap muted', X2('mileWeek')(k)), el('h1', null, mileName(k)), row, el('h2', null, X2('mileReached')), el('p','muted', X2('mileReward')(mileGems(k)))],
+      [btn('btn block', T().cont, () => { m.close(); res(); })]);
+    sfx.streak(); confetti(); idle(b);
+    anim(() => G.fromTo(medal, {scale:.2, rotation:-90}, {scale:1, rotation:0, duration:.9, ease:'elastic.out(1,.55)'}));
+  });
+}
+async function checkMilestones(daysDone){
+  U.miles = U.miles || {}; const fresh = [];
+  for (let k = 1; k * MILE_EVERY <= daysDone; k++) if (!U.miles[k]){ U.miles[k] = Date.now(); U.gems += mileGems(k); fresh.push(k); }
+  if (!fresh.length) return false;
+  await save();
+  for (const k of fresh) await milestoneCelebrate(k);
+  return true;
+}
+/* Bello's line on the home screen, chosen from the learner's situation */
+function belloLine(ahead, nextMileDays, nextMileName){
+  const today = dayKey(), done = (U.days || {})[today], s = effectiveStreak(U);
+  if (!U.lastDay) return X2('belloHi')((U.name || '').split(' ')[0] || '');
+  if (!done && s > 0) return X2('belloRisk')(s);
+  if (!done) return X2('belloStart');
+  if (nextMileDays && nextMileDays <= 3) return X2('mileNext')(nextMileDays, nextMileName);
+  if (ahead === 0) return X2('belloTop');
+  if (ahead > 0 && Math.random() < .5) return X2('belloAhead')(ahead);
+  return X2('belloGoal');
+}
+function belloMood(){ const done = (U.days || {})[dayKey()], s = effectiveStreak(U); if (!U.lastDay) return 'wave'; if (!done && s > 0) return 'think'; if (!done) return 'happy'; return 'cheer'; }
 
 </script>
 </body>
