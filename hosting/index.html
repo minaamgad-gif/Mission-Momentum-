@@ -302,6 +302,29 @@ svg.art{display:block;fill:currentColor;color:var(--peacock)}
 @media print{.topbar,.tabs,.btn{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* journey v2 */
+.mini{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--peacock);color:var(--peacock);background:var(--surface);font-family:var(--sans);font-size:12px;flex:none}
+.mini.me{background:var(--peacock);color:var(--on-peacock)}
+.dayav{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;justify-content:center;max-width:150px}
+.node span{font-family:var(--sans);font-size:15px;letter-spacing:.04em}
+.node.done{background:var(--peacock)!important;color:var(--on-peacock)}
+.node.locked{color:var(--faint)}
+.today-card{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--peacock);background:var(--surface);color:var(--ink)}
+.today-card.dark{background:var(--peacock);color:var(--on-peacock)}
+.today-card h2{font-size:22px}
+.today-card .btn.white{color:var(--peacock)}
+.lb .rk{width:24px}
+.lb li .mini{margin:0 4px}
+
+.word-card{display:flex;flex-direction:column;gap:12px;align-items:flex-start;border:1px solid var(--ink);padding:18px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.tile.mt{justify-content:center;min-height:56px;width:100%}
+.tile.sel{background:var(--peacock);color:var(--on-peacock);border-color:var(--peacock)}
+.tile.paired{opacity:.35;border-style:dashed}
+.gap-line{font-size:22px;line-height:1.7}
+.blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--peacock);text-align:center;color:var(--peacock)}
+
 </style>
 </head>
 <body>
@@ -390,9 +413,9 @@ const C = {
       ['Here you are. What time is breakfast?','guestA','Breakfast is from seven to eleven in the restaurant.',['In the morning.','Give the exact time and place.'],['I don’t know.','Always find the answer for the guest.']]],
      'Mr. Brown has his key and knows where breakfast is. A warm, complete arrival.']},
  p:{ s:['I’m sorry for the wait. Thank you for your patience.','Would you like me to arrange a late check-out for you?','We’ve upgraded you to a suite with a view of the park.','Could I take a contact number, in case we need to reach you?'],
-  v:[['late check-out','','A late check-out until two o’clock is available.','A guest would like to leave at two. Offer a late check-out.','late check;two|2','I’d be happy to arrange a late check-out until two o’clock.'],
-     ['upgrade','','We’ve upgraded you to a deluxe room.','Tell the guest you have upgraded them to a suite.','upgrade;suite','We’ve upgraded you to a suite this evening.'],
-     ['deposit','','We take a small deposit for incidentals on arrival.','Explain that you take a deposit for incidentals.','deposit;incidental','We take a small deposit for incidentals, which is released at check-out.']],
+  v:[['late check-out','المغادرة المتأخرة','A late check-out until two o’clock is available.','A guest would like to leave at two. Offer a late check-out.','late check;two|2','I’d be happy to arrange a late check-out until two o’clock.'],
+     ['upgrade','ترقية','We’ve upgraded you to a deluxe room.','Tell the guest you have upgraded them to a suite.','upgrade;suite','We’ve upgraded you to a suite this evening.'],
+     ['deposit','مبلغ التأمين','We take a small deposit for incidentals on arrival.','Explain that you take a deposit for incidentals.','deposit;incidental','We take a small deposit for incidentals, which is released at check-out.']],
   g:['Offers: “Would you like me to…” and “I’d be happy to…”','When you offer help, say Would you like me to, and then the action. When a guest asks for something, say I’d be happy to. Both sound warmer than Do you want, or OK.',
      [['Turn it into an offer: “Do you want a taxi?”','would you like;taxi','Would you like me to arrange a taxi for you?'],
       ['Agree warmly. The guest asks: “Can you keep my bags?”','happy to|pleasure|of course','I’d be happy to keep your bags for you.'],
@@ -403,9 +426,9 @@ const C = {
       ['That would be lovely. Could I leave my bags?','guestB','I’d be happy to. Our bell team will look after them and take them up to your room.',['Bags go there.','Use a full, warm sentence.'],['We aren’t responsible for bags.','Reassure the guest first.']]],
      'The guest is resting in the lounge, bags in safe hands, with a clear promise.']},
  r:{ s:['I completely understand your frustration, and I’d like to put this right.','Allow me to look into it personally and come back to you within ten minutes.','As a gesture of goodwill, we’d like to take care of this evening’s dinner.','Should you need anything at all, I’m just a call away.'],
-  v:[['a gesture of goodwill','','As a gesture of goodwill, dinner is with our compliments.','Offer a complimentary dinner as an apology.','gesture;goodwill','As a gesture of goodwill, we’d like to take care of your dinner tonight.'],
-     ['look into','','Allow me to look into that for you.','Promise to investigate a question about the bill.','look into','Allow me to look into that for you right away.'],
-     ['put this right','','I’d like to put this right for you.','Tell an unhappy guest you will fix the problem.','put;right','I’m so sorry, and I’d like to put this right for you.']],
+  v:[['a gesture of goodwill','لفتة حسن نية','As a gesture of goodwill, dinner is with our compliments.','Offer a complimentary dinner as an apology.','gesture;goodwill','As a gesture of goodwill, we’d like to take care of your dinner tonight.'],
+     ['look into','أتحقق من الأمر','Allow me to look into that for you.','Promise to investigate a question about the bill.','look into','Allow me to look into that for you right away.'],
+     ['put this right','أصلح هذا الخطأ','I’d like to put this right for you.','Tell an unhappy guest you will fix the problem.','put;right','I’m so sorry, and I’d like to put this right for you.']],
   g:['Softening: modals and past forms','Senior hosts soften direct statements. Use past forms and modal verbs: I was wondering if, It might be best to, Would it be convenient if. They sound considerate, never uncertain.',
      [['Soften: “You must move rooms.”','might|would|wondering;room','It might be best to move you to another room. Would that be convenient?'],
       ['Soften: “Pay the bill now.”','would|wondering|might;bill|account','Would it be convenient to settle the bill now?'],
@@ -431,9 +454,9 @@ const C = {
       ['Around twelve, please. And more towels?','guestB','Of course. I will come back at twelve with fresh towels.',['Twelve.','Confirm both the time and the towels.'],['The towels are in the bathroom.','Say yes to the request.']]],
      'The guest chose the time, and the towels will arrive with you at twelve.']},
  p:{ s:['I’m sorry, I didn’t realise you were in the room.','Would you prefer us to service the room this afternoon?','I’ve placed your belongings exactly where they were.','Let me check with my supervisor and come back to you.'],
-  v:[['turndown service','','Turndown service is available from six o’clock.','Offer turndown service this evening.','turndown','Would you like turndown service this evening?'],
-     ['laundry','','Laundry collected before nine is returned the same day.','Explain that laundry collected before nine returns the same day.','laundry;nine|9','If we collect your laundry before nine, it will be returned the same day.'],
-     ['replenish','','I’ve replenished your bathroom amenities.','Tell the guest you have replenished the amenities.','replenish|refill|restock','I’ve replenished the bathroom amenities for you.']],
+  v:[['turndown service','خدمة تجهيز الغرفة للنوم','Turndown service is available from six o’clock.','Offer turndown service this evening.','turndown','Would you like turndown service this evening?'],
+     ['laundry','الغسيل','Laundry collected before nine is returned the same day.','Explain that laundry collected before nine returns the same day.','laundry;nine|9','If we collect your laundry before nine, it will be returned the same day.'],
+     ['replenish','إعادة التزويد','I’ve replenished your bathroom amenities.','Tell the guest you have replenished the amenities.','replenish|refill|restock','I’ve replenished the bathroom amenities for you.']],
   g:['Present perfect for finished tasks','When you report a task you have just finished, use have plus the past participle: I’ve made the bed. I’ve replaced the towels. It tells the guest the result is ready now.',
      [['Report: you changed the sheets.','have;changed|replaced;sheet','I’ve changed the sheets.'],
       ['Report: you refilled the minibar.','have;refilled|restocked|replenished;minibar','I’ve refilled the minibar.'],
@@ -444,9 +467,9 @@ const C = {
       ['Thank you. They’re in a brown case.','guestA','Thank you, that helps. Reading glasses in a brown case. I’ll call you shortly.',['OK.','Repeat the details to confirm them.'],['Brown? Hmm.','Confirm calmly and clearly.']]],
      'You confirmed the details and promised a call within fifteen minutes.']},
  r:{ s:['Of course. We’ll arrange the room exactly as you prefer it.','I noticed you enjoy a cooler room, so I’ve set the temperature to nineteen degrees.','Please don’t hesitate to let us know if anything isn’t quite right.','We’ve taken the liberty of adding a few extra hangers.'],
-  v:[['take the liberty of','','We’ve taken the liberty of adding a few extra hangers.','Explain that you added extra hangers before the guest asked.','liberty|noticed|anticipat;hanger','We’ve taken the liberty of adding a few extra hangers for your stay.'],
-     ['discreet','','Our team will be completely discreet.','Reassure a guest who is working that the team will be discreet.','discreet','Our team will be completely discreet while you’re working.'],
-     ['preference','','I’ve noted your pillow preference.','Say you have noted the guest’s pillow preference for future stays.','noted|note;preference','I’ve noted your pillow preference for all your future stays.']],
+  v:[['take the liberty of','سمحت لنفسي بـ','We’ve taken the liberty of adding a few extra hangers.','Explain that you added extra hangers before the guest asked.','liberty|noticed|anticipat;hanger','We’ve taken the liberty of adding a few extra hangers for your stay.'],
+     ['discreet','متكتّم وحريص','Our team will be completely discreet.','Reassure a guest who is working that the team will be discreet.','discreet','Our team will be completely discreet while you’re working.'],
+     ['preference','تفضيل','I’ve noted your pillow preference.','Say you have noted the guest’s pillow preference for future stays.','noted|note;preference','I’ve noted your pillow preference for all your future stays.']],
   g:['Noticing language','Anticipating a need means showing what you noticed. Use: I noticed that, so I’ve. Or: Since you mentioned, we’ve. It links what you saw to what you did.',
      [['The guest reads late at night. You added a reading lamp.','noticed|since|mentioned;lamp','I noticed you enjoy reading late, so I’ve added a reading lamp.'],
       ['The guest mentioned a feather allergy. You changed the pillows.','noticed|since|mentioned;pillow','Since you mentioned your allergy, we’ve changed the pillows.'],
@@ -472,9 +495,9 @@ const C = {
       ['No allergies. How long will it take?','guestA','Your order will arrive in about thirty minutes. Would you like anything to drink?',['Soon.','Give a clear time.'],['A long time.','Give an exact time, and offer a drink.']]],
      'Order taken, allergies checked, time given and a drink offered.']},
  p:{ s:['May I repeat your order, to make sure it’s correct?','The chef recommends the sea bass this evening.','I’m afraid the lamb is no longer available, but I can suggest the beef tenderloin.','Shall I bring the dessert a little later, so it stays warm?'],
-  v:[['recommend','','I’d recommend the mushroom risotto.','Recommend the mushroom risotto.','recommend|suggest;risotto','I’d recommend the mushroom risotto; it’s one of our chef’s favourites.'],
-     ['I’m afraid','','I’m afraid the soup isn’t available tonight.','Say the soup isn’t available, and suggest the garden salad.','afraid;salad','I’m afraid the soup isn’t available tonight, but I can suggest the garden salad.'],
-     ['repeat the order','','May I repeat your order?','Offer to repeat the order to confirm it.','repeat|confirm;order','May I repeat your order, to make sure it’s correct?']],
+  v:[['recommend','أنصح بـ','I’d recommend the mushroom risotto.','Recommend the mushroom risotto.','recommend|suggest;risotto','I’d recommend the mushroom risotto; it’s one of our chef’s favourites.'],
+     ['I’m afraid','يؤسفني أن','I’m afraid the soup isn’t available tonight.','Say the soup isn’t available, and suggest the garden salad.','afraid;salad','I’m afraid the soup isn’t available tonight, but I can suggest the garden salad.'],
+     ['repeat the order','تكرار الطلب للتأكيد','May I repeat your order?','Offer to repeat the order to confirm it.','repeat|confirm;order','May I repeat your order, to make sure it’s correct?']],
   g:['“Shall I…?” for offers','Shall I, plus an action, offers to do something now. Shall I bring it at eight? Shall I add some ice? Your voice goes up at the end, because it’s a yes or no question.',
      [['Offer to open the wine.','shall i;open;wine','Shall I open the wine for you?'],
       ['Offer to bring extra napkins.','shall i;napkin','Shall I bring some extra napkins?'],
@@ -485,9 +508,9 @@ const C = {
       ['Fine. Thank you.','guestB','Thank you for your patience. Tonight’s dessert is with our compliments, with our apologies.',['Bye.','Close with an apology and a gesture.'],['Next time, order earlier.','Never blame the guest.']]],
      'An apology, a firm time and a gesture turned a delay into care.']},
  r:{ s:['Might I suggest pairing it with our house-made sourdough?','The dish can certainly be prepared without dairy; I’ll let the chef know personally.','Should you wish to dine on the terrace, it would be our pleasure to set it up.','A glass of Chablis would complement the oysters beautifully.'],
-  v:[['complement','','A Pinot Grigio would complement the risotto.','Suggest a wine that complements the risotto.','complement','A glass of Pinot Grigio would complement the risotto beautifully.'],
-     ['prepared without','','The dish can be prepared without gluten.','Reassure a guest that the dish can be made gluten-free.','without|free;gluten','The dish can certainly be prepared without gluten.'],
-     ['Might I suggest','','Might I suggest our tasting menu?','Suggest the tasting menu, elegantly.','might i suggest|may i suggest|i would suggest|i’d suggest;tasting','Might I suggest our tasting menu this evening?']],
+  v:[['complement','يُكمّل','A Pinot Grigio would complement the risotto.','Suggest a wine that complements the risotto.','complement','A glass of Pinot Grigio would complement the risotto beautifully.'],
+     ['prepared without','مُحضّر بدون','The dish can be prepared without gluten.','Reassure a guest that the dish can be made gluten-free.','without|free;gluten','The dish can certainly be prepared without gluten.'],
+     ['Might I suggest','هل لي أن أقترح','Might I suggest our tasting menu?','Suggest the tasting menu, elegantly.','might i suggest|may i suggest|i would suggest|i’d suggest;tasting','Might I suggest our tasting menu this evening?']],
   g:['“Should you wish…”','In refined service English, Should you wish means If you wish. Should you need anything, please call. Should you prefer a later time, we can adjust. It is formal and gracious.',
      [['Rewrite: “If you need more ice, call us.”','should you;ice','Should you need more ice, please call us.'],
       ['Rewrite: “If you prefer the terrace, we can set it up.”','should you;terrace','Should you prefer the terrace, we can set it up.'],
@@ -513,9 +536,9 @@ const C = {
       ['Two of those, please. And some water.','guestB','Certainly. Would you like still or sparkling water?',['OK.','Ask: still or sparkling?'],['Water is extra.','Answer the request first.']]],
      'Seated, recommended and asked the right question about the water.']},
  p:{ s:['Our signature cocktail is inspired by the original Peacock Alley.','Would you like to start a tab, or settle as you go?','May I suggest something a little lighter?','I’m afraid I’m unable to serve another drink this evening, but I’d be happy to bring you some water.'],
-  v:[['start a tab','','Would you like to start a tab?','Ask if the guest would like to start a tab.','tab','Would you like to start a tab?'],
-     ['neat or on the rocks','','Would you like it neat or on the rocks?','Ask if the whisky should be neat or on the rocks.','neat;rocks','Would you like your whisky neat or on the rocks?'],
-     ['alcohol-free','','We can make an alcohol-free version.','Offer an alcohol-free version of the cocktail.','alcohol free|non alcoholic|without alcohol','We can make an alcohol-free version of that cocktail.']],
+  v:[['start a tab','فتح حساب مفتوح','Would you like to start a tab?','Ask if the guest would like to start a tab.','tab','Would you like to start a tab?'],
+     ['neat or on the rocks','صافٍ أم مع الثلج','Would you like it neat or on the rocks?','Ask if the whisky should be neat or on the rocks.','neat;rocks','Would you like your whisky neat or on the rocks?'],
+     ['alcohol-free','خالٍ من الكحول','We can make an alcohol-free version.','Offer an alcohol-free version of the cocktail.','alcohol free|non alcoholic|without alcohol','We can make an alcohol-free version of that cocktail.']],
   g:['Indirect questions','Indirect questions sound softer. May I ask what you would like? Do you know which wine you prefer? After the opening, use statement order: what you would like, not what would you like.',
      [['Make it indirect: “What would you like?”','ask|know|wonder;what you','May I ask what you would like?'],
       ['Make it indirect: “Where are you from?”','ask|wonder;where you','May I ask where you’re from?'],
@@ -526,9 +549,9 @@ const C = {
       ['Fine. A coffee, then.','guestA','Of course. I’ll bring it right over. Would you like me to call a car for you later?',['Good.','Extend your care to the journey home.'],['OK, wait.','Be warm and specific.']]],
      'You said no with dignity and cared for the guest’s evening.']},
  r:{ s:['This single malt has notes of honey and a gentle smokiness.','If I may, the bartender has a reserve bottle that isn’t on the menu.','It’s been a pleasure hosting you this evening.','Shall I keep these seats for you tomorrow evening?'],
-  v:[['notes of','','It has notes of cherry and vanilla.','Describe a red wine with notes of cherry and vanilla.','notes;cherry','It has lovely notes of cherry and vanilla, with a soft finish.'],
-     ['off the menu','','The bartender can make something off the menu.','Offer an off-menu cocktail.','off the menu|off menu|not on the menu','Our bartender would be happy to create something off the menu for you.'],
-     ['keep a table','','Shall I keep these seats for you?','Offer to keep the same seats for tomorrow evening.','keep|reserve|hold;tomorrow','Shall I keep these seats for you tomorrow evening?']],
+  v:[['notes of','نكهات من','It has notes of cherry and vanilla.','Describe a red wine with notes of cherry and vanilla.','notes;cherry','It has lovely notes of cherry and vanilla, with a soft finish.'],
+     ['off the menu','خارج قائمة الطعام','The bartender can make something off the menu.','Offer an off-menu cocktail.','off the menu|off menu|not on the menu','Our bartender would be happy to create something off the menu for you.'],
+     ['keep a table','حجز طاولة','Shall I keep these seats for you?','Offer to keep the same seats for tomorrow evening.','keep|reserve|hold;tomorrow','Shall I keep these seats for you tomorrow evening?']],
   g:['Describing with the senses','Describe drinks with sensory verbs: it has, it tastes, it finishes. Add precise adjectives: bright, rounded, smoky, long. It’s nice tells the guest nothing. It’s bright, with a long finish, sells the experience.',
      [['Describe a gin cocktail with citrus.','citrus|lemon|lime|bright|fresh','It’s bright and fresh, with notes of citrus.'],
       ['Describe a smooth red wine.','smooth|rounded|soft|velvety','It’s smooth and rounded, with a long finish.'],
@@ -554,9 +577,9 @@ const C = {
       ['Lovely. Is there a lifeguard?','guestA','Yes, the lifeguard is on duty from eight to six. Please call me if you need anything.',['Yes.','Give the hours and offer help.'],['Watch your children.','Reassure politely; don’t instruct.']]],
      'The family is settled in the shade, with towels and peace of mind.']},
  p:{ s:['May I offer you some chilled water and a cold towel?','The sun is very strong today, so you might want to reapply sunscreen.','I’m afraid the pool will close for twenty minutes for cleaning.','Would you like me to reserve a cabana for the afternoon?'],
-  v:[['cabana','','We have a cabana available this afternoon.','Offer to reserve a cabana for the afternoon.','cabana','Would you like me to reserve a cabana for the afternoon?'],
-     ['complimentary','','The fresh fruit is complimentary.','Tell the guest the fruit is complimentary.','complimentary|with our compliments','The fresh fruit is complimentary.'],
-     ['close for','','The pool will close for twenty minutes.','Explain that the pool will close for twenty minutes.','close;twenty|20','I’m afraid the pool will close for twenty minutes.']],
+  v:[['cabana','كابينة شاطئ','We have a cabana available this afternoon.','Offer to reserve a cabana for the afternoon.','cabana','Would you like me to reserve a cabana for the afternoon?'],
+     ['complimentary','مجاني','The fresh fruit is complimentary.','Tell the guest the fruit is complimentary.','complimentary|with our compliments','The fresh fruit is complimentary.'],
+     ['close for','يُغلق لـ','The pool will close for twenty minutes.','Explain that the pool will close for twenty minutes.','close;twenty|20','I’m afraid the pool will close for twenty minutes.']],
   g:['Gentle advice: “might want to” and “I’d suggest”','To give gentle advice, say You might want to, or I’d suggest. You should can sound strong. You might want to reapply sunscreen. I’d suggest a table in the shade.',
      [['Advise the guest to drink some water.','might want to|suggest;water','You might want to drink some water; it’s very warm today.'],
       ['Advise the guest to move to the shade.','might want to|suggest;shade','I’d suggest moving to the shade for a while.'],
@@ -567,9 +590,9 @@ const C = {
       ['That would be nice. Will you tell us when it reopens?','guestB','Of course. I’ll come and find you the moment it’s safe.',['Check the app.','Do it personally.'],['Maybe.','Make a clear promise.']]],
      'Safety first, explained with care, and a personal promise to return.']},
  r:{ s:['The sea is a little choppy this afternoon, so you might prefer the infinity pool.','We’ve prepared a shaded cabana with your favourite sparkling water.','Our concierge would be delighted to arrange a sunset boat trip.','Should the wind pick up, we’ll move you somewhere more sheltered.'],
-  v:[['choppy','','The sea is a little choppy this afternoon.','Tell the guest the sea is choppy and suggest the pool.','choppy;pool','The sea is a little choppy, so you might prefer the infinity pool.'],
-     ['sheltered','','There’s a more sheltered spot by the dunes.','Offer the guest a more sheltered spot.','sheltered','May I move you somewhere more sheltered?'],
-     ['delighted to arrange','','Our concierge would be delighted to arrange it.','Offer to arrange a sunset cruise.','delighted|pleasure;sunset','Our concierge would be delighted to arrange a sunset cruise.']],
+  v:[['choppy','مضطرب (البحر)','The sea is a little choppy this afternoon.','Tell the guest the sea is choppy and suggest the pool.','choppy;pool','The sea is a little choppy, so you might prefer the infinity pool.'],
+     ['sheltered','محميّ من الرياح','There’s a more sheltered spot by the dunes.','Offer the guest a more sheltered spot.','sheltered','May I move you somewhere more sheltered?'],
+     ['delighted to arrange','يسعدني ترتيب','Our concierge would be delighted to arrange it.','Offer to arrange a sunset cruise.','delighted|pleasure;sunset','Our concierge would be delighted to arrange a sunset cruise.']],
   g:['Conditional offers','The first conditional links a possible event to your plan. If the wind picks up, we’ll move you. Use the present after if, and will in the result.',
      [['If it rains: move the guests to the lounge.','if;rain;will','If it rains, we’ll move you to the lounge.'],
       ['If the guest gets hungry: bring the menu.','if;hungry;will','If you get hungry, I’ll bring the menu.'],
@@ -595,9 +618,9 @@ const C = {
       ['You’re very kind.','guestB','Thank you, madam. Here is the spa. Have a wonderful afternoon.',['Bye.','Close with a warm farewell.'],['Yes.','Accept the compliment.']]],
      'Greeted, escorted and wished a wonderful afternoon.']},
  p:{ s:['Certainly. Let me take care of that for you.','I’d be glad to help.','I’m afraid that isn’t possible, but here’s what I can do.','Is there anything else I can help you with?'],
-  v:[['certainly','','Certainly. Let me take care of that.','Agree to a request with one elegant word, then say what you’ll do.','certainly|of course','Certainly. Let me take care of that for you.'],
-     ['I’m afraid','','I’m afraid the spa is fully booked today.','Say, politely, that the spa is fully booked.','afraid;booked','I’m afraid the spa is fully booked today.'],
-     ['here’s what I can do','','But here’s what I can do.','Offer an alternative after saying no.','what i can do|instead|alternative|offer','But here’s what I can do: I can book you for tomorrow morning.']],
+  v:[['certainly','بالتأكيد','Certainly. Let me take care of that.','Agree to a request with one elegant word, then say what you’ll do.','certainly|of course','Certainly. Let me take care of that for you.'],
+     ['I’m afraid','يؤسفني أن','I’m afraid the spa is fully booked today.','Say, politely, that the spa is fully booked.','afraid;booked','I’m afraid the spa is fully booked today.'],
+     ['here’s what I can do','إليك ما يمكنني فعله','But here’s what I can do.','Offer an alternative after saying no.','what i can do|instead|alternative|offer','But here’s what I can do: I can book you for tomorrow morning.']],
   g:['Words to replace','Some everyday words sound too casual for our guests. Replace No problem with My pleasure. Replace Hold on with One moment, please. Replace I don’t know with Let me find out for you.',
      [['Replace: “No problem.”','pleasure|happy|glad','It’s my pleasure.'],
       ['Replace: “Hold on.”','moment','One moment, please.'],
@@ -608,9 +631,9 @@ const C = {
       ['Great. Thank you.','guestA','My pleasure. Is there anything else I can help you with?',['No problem.','Replace it with: my pleasure.'],['OK.','Close by offering more help.']]],
      'A no became a yes to something else, with every detail covered.']},
  r:{ s:['I hear you, and you’re absolutely right to raise it.','What I’d suggest is this: let me handle it, and I’ll update you personally.','I’m terribly sorry; that falls well short of what you should expect from us.','It would be my pleasure to make this a stay you’ll remember for the right reasons.'],
-  v:[['acknowledge','','You’re absolutely right to raise it.','Acknowledge a guest’s complaint without excuses.','right|understand|hear','You’re absolutely right to raise this, and I’m sorry.'],
-     ['update you personally','','I’ll update you personally.','Promise the guest a personal update.','update;personally','I’ll update you personally within the hour.'],
-     ['fall short','','That falls well short of our standard.','Admit that the service fell short.','fell short|falls short|short of','That falls well short of what you should expect from us.']],
+  v:[['acknowledge','أُقرّ بـ','You’re absolutely right to raise it.','Acknowledge a guest’s complaint without excuses.','right|understand|hear','You’re absolutely right to raise this, and I’m sorry.'],
+     ['update you personally','أبلغك بنفسي بالمستجدات','I’ll update you personally.','Promise the guest a personal update.','update;personally','I’ll update you personally within the hour.'],
+     ['fall short','يقصر عن التوقعات','That falls well short of our standard.','Admit that the service fell short.','fell short|falls short|short of','That falls well short of what you should expect from us.']],
   g:['Service recovery: LEARN','Listen. Empathise. Apologise. Resolve. Notify. Listen without interrupting. Empathise: I can see why that’s frustrating. Apologise sincerely. Resolve with one specific action. Then notify the guest when it’s done.',
      [['Empathise with a guest who waited twenty minutes.','understand|see why|frustrat|hear','I can see why that was frustrating, and I understand.'],
       ['Apologise sincerely for a cold dish.','sorry|apolog','I’m truly sorry your dish arrived cold.'],
@@ -718,7 +741,7 @@ const Store = (() => {
     fb = window.firebase; fb.initializeApp(cfg); auth = fb.auth(); db = fb.firestore();
   }
   /* local mode: accounts kept in this browser, passwords salted and hashed */
-  const LKEY = 'host-english-local-v2';
+  const LKEY = 'host-english-local-v3';
   const ldb = () => { try { return JSON.parse(localStorage.getItem(LKEY)) || {accounts:{}, users:{}, board:{}, events:[]}; } catch (e) { return {accounts:{}, users:{}, board:{}, events:[]}; } };
   const lsave = d => { try { localStorage.setItem(LKEY, JSON.stringify(d)); } catch (e) {} };
   const hash = async (pw, salt) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pw)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); };
@@ -768,7 +791,7 @@ const Store = (() => {
       const d = ldb(); d.users[uid] = doc; lsave(d);
     },
     async saveBoard(uid, u){
-      const row = {staffId:u.staffId, name:u.name, dept:u.dept, xp:u.xp, weekXp:u.weekXp, week:u.week, streak:u.streak, lastDay:u.lastDay || null, level:u.level, league:u.league || 0, prevWeek:u.prevWeek || null, prevWeekXp:u.prevWeekXp || 0, prevLeague:u.prevLeague || 0};
+      const row = {staffId:u.staffId, name:u.name, dept:u.dept, xp:u.xp || 0, weekXp:u.weekXp || 0, week:u.week, streak:u.streak || 0, best:u.best || 0, lastDay:u.lastDay || null, level:u.level, cur:u.cur || 0, goal:u.goal || 2, league:u.league || 0, prevWeek:u.prevWeek || null, prevWeekXp:u.prevWeekXp || 0, prevLeague:u.prevLeague || 0};
       if (cfg) { await db.collection('he_board').doc(uid).set(row); return; }
       const d = ldb(); d.board[uid] = row; lsave(d);
     },
@@ -779,6 +802,27 @@ const Store = (() => {
     async logEvent(ev){
       if (cfg) { await db.collection('he_events').add(ev); return; }
       const d = ldb(); d.events.push(ev); if (d.events.length > 5000) d.events.shift(); lsave(d);
+    },
+    /* administrator adds XP for a physical English activity; logged with the admin as author */
+    async adminAward(target, xp, activity, adminUid){
+      const at = Date.now(), day = dayKey(), rec = {uid:target.uid, staffId:target.staffId, xp, activity, by:adminUid, at, claimed:false};
+      if (cfg){
+        await db.collection('he_awards').add(rec);
+        await db.collection('he_board').doc(target.uid).set({xp: fb.firestore.FieldValue.increment(xp)}, {merge:true});
+        await db.collection('he_events').add({uid:adminUid, staffId:target.staffId, name:target.name, dept:target.dept, type:'physical', activity, xp, at, day});
+        return;
+      }
+      const d = ldb(); d.awards = d.awards || []; d.awards.push({id:'a' + at + Math.random().toString(36).slice(2, 6), ...rec});
+      if (d.board[target.uid]) d.board[target.uid].xp = (d.board[target.uid].xp || 0) + xp;
+      d.events.push({uid:adminUid, staffId:target.staffId, name:target.name, dept:target.dept, type:'physical', activity, xp, at, day}); lsave(d);
+    },
+    async myAwards(uid){
+      if (cfg){ const s = await db.collection('he_awards').where('uid', '==', uid).where('claimed', '==', false).get(); return s.docs.map(x => ({id:x.id, ...x.data()})); }
+      return (ldb().awards || []).filter(a => a.uid === uid && !a.claimed);
+    },
+    async claimAward(id){
+      if (cfg){ await db.collection('he_awards').doc(id).update({claimed:true}); return; }
+      const d = ldb(); const a = (d.awards || []).find(x => x.id === id); if (a) a.claimed = true; lsave(d);
     },
     async adminData(){
       if (cfg){
@@ -857,7 +901,7 @@ const UI = [{
   brand:'Host English', other:'عربي',
   heroT:'The fun way to learn hotel English!', heroS:'Bite-size lessons for every department. Five minutes a day.',
   getStarted:'Get started', haveAccount:'I already have an account',
-  hiNew:'Hi there! I am Pico. Let us get you set up!', hiBack:'Welcome back! Sign in to keep your streak going.',
+  hiNew:'Welcome! Let us set up your account.', hiBack:'Welcome back! Sign in to keep your streak going.',
   staffId:'Staff ID', password:'Password', confirm:'Confirm password', fullName:'Your name', dept:'Your department', chooseDept:'Choose your department',
   cont:'Continue', signIn:'Sign in', create:'Create account', back:'Back', signOut:'Sign out',
   e_id:'Use 3 to 30 letters or numbers for your staff ID.', e_pw:'Use at least 8 characters for your password.', e_match:'The passwords do not match.', e_name:'Please tell us your name.', e_dept:'Please pick your department.',
@@ -870,7 +914,7 @@ const UI = [{
   start:'Start', startXp:n => 'Start +' + n + ' XP', practice:'Practise +5 XP', locked:'Locked', lockedBody:'Complete all the levels above to unlock this!', unitLocked:'Finish the unit before to unlock this unit!',
   openChest:'Open chest', chestGot:n => 'You found ' + n + ' gems!', claimTrophy:'Claim trophy', watchedBtn:'I watched it +5 XP', watched:'Watched',
   check:'Check', skip:'Skip', cantSpeak:'Can’t speak now', canSpeak:'Use microphone', typeInstead:'Type instead', typeHere:'Type in English', hold:'Hold to talk', listening:'Listening...', noMic:'Speaking isn’t available here, so type your answer.',
-  repeat:'Speak this sentence', build:'Tap what you hear', respond:'Answer the guest', explain:'Pico’s tip', drill:'Say it the new way', choose:'Pick the best reply',
+  repeat:'Speak this sentence', build:'Tap what you hear', respond:'Answer the guest', explain:'Quick tip', drill:'Say it the new way', choose:'Pick the best reply',
   good:['Nice job!','Amazing!','Awesome!','Excellent!','You got it!'], nearly:'So close!', wrong:'Correct solution:', wrongT:'Incorrect',
   combo:n => n + ' in a row!',
   quitQ:'Wait, don’t go! You’ll lose your progress if you quit now.', keep:'Keep learning', quit:'End session',
@@ -896,7 +940,7 @@ const UI = [{
   brand:'إنجليزية المُضيف', other:'EN',
   heroT:'الطريقة الممتعة لتعلم إنجليزية الفنادق!', heroS:'دروس قصيرة لكل قسم. خمس دقائق يومياً.',
   getStarted:'ابدأ الآن', haveAccount:'لدي حساب بالفعل',
-  hiNew:'مرحباً! أنا بيكو. هيا نجهّز حسابك!', hiBack:'أهلاً بعودتك! سجّل الدخول لتحافظ على سلسلتك.',
+  hiNew:'أهلاً بك! هيا نجهّز حسابك.', hiBack:'أهلاً بعودتك! سجّل الدخول لتحافظ على سلسلتك.',
   staffId:'الرقم الوظيفي', password:'كلمة المرور', confirm:'تأكيد كلمة المرور', fullName:'اسمك', dept:'قسمك', chooseDept:'اختر قسمك',
   cont:'متابعة', signIn:'تسجيل الدخول', create:'إنشاء الحساب', back:'رجوع', signOut:'تسجيل الخروج',
   e_id:'استخدم من 3 إلى 30 حرفاً أو رقماً.', e_pw:'استخدم 8 أحرف على الأقل.', e_match:'كلمتا المرور غير متطابقتين.', e_name:'اكتب اسمك من فضلك.', e_dept:'اختر قسمك من فضلك.',
@@ -909,7 +953,7 @@ const UI = [{
   start:'ابدأ', startXp:n => 'ابدأ +' + n + ' XP', practice:'تدرّب +5 XP', locked:'مغلق', lockedBody:'أكمل المستويات السابقة لفتح هذا المستوى!', unitLocked:'أكمل الوحدة السابقة لفتح هذه الوحدة!',
   openChest:'افتح الصندوق', chestGot:n => 'وجدت ' + n + ' جوهرة!', claimTrophy:'استلم الكأس', watchedBtn:'شاهدته +5 XP', watched:'تمت المشاهدة',
   check:'تحقّق', skip:'تخطَّ', cantSpeak:'لا أستطيع التحدث الآن', canSpeak:'استخدم الميكروفون', typeInstead:'اكتب بدلاً من ذلك', typeHere:'اكتب بالإنجليزية', hold:'اضغط وتحدّث', listening:'نستمع...', noMic:'التحدث غير متاح هنا، فاكتب إجابتك.',
-  repeat:'قل هذه الجملة', build:'اضغط ما تسمعه', respond:'أجب الضيف', explain:'نصيحة بيكو', drill:'قلها بالطريقة الجديدة', choose:'اختر أفضل رد',
+  repeat:'قل هذه الجملة', build:'اضغط ما تسمعه', respond:'أجب الضيف', explain:'نصيحة سريعة', drill:'قلها بالطريقة الجديدة', choose:'اختر أفضل رد',
   good:['عمل رائع!','مذهل!','ممتاز!','أحسنت!','إجابة صحيحة!'], nearly:'قريب جداً!', wrong:'الإجابة الصحيحة:', wrongT:'إجابة خاطئة',
   combo:n => n + ' إجابات متتالية!',
   quitQ:'انتظر! ستفقد تقدمك إن غادرت الآن.', keep:'واصل التعلم', quit:'إنهاء الجلسة',
@@ -1121,7 +1165,7 @@ function answerBox(onChange){
 /* ================= state & game rules ================= */
 let UID = null, U = null, tab = 'learn';
 const isAdmin = () => U && U.staffId && U.staffId.toLowerCase() === ADMIN_ID;
-const save = async () => { if (!UID) return; U.lastSeen = Date.now(); try { await Store.saveUser(UID, U); await Store.saveBoard(UID, U); } catch (e) { console.warn(e); } };
+const save = async () => { if (!UID) return; U.lastSeen = Date.now(); U.cur = cursorOf(U); try { await Store.saveUser(UID, U); await Store.saveBoard(UID, U); } catch (e) { console.warn(e); } };
 function effectiveStreak(u){ if (!u.lastDay) return 0; const gap = daysBetween(u.lastDay, dayKey()); if (gap <= 1) return u.streak; if (gap === 2 && u.freezes > 0) return u.streak; return 0; }
 const lessonsToday = () => (U.lessonsByDay || {})[dayKey()] || 0;
 const lessonsDone = u => Object.keys(u.done || {}).length;
@@ -1189,9 +1233,9 @@ function chrome(show){
   const hc = btn('chip heart', null, heartsSheet); hc.append(ico('heart'), el('span', null, String(U.hearts))); hc.setAttribute('aria-label', T().heartsT + ' ' + U.hearts);
   w.append(cb, sc, gc, hc); topEl.replaceChildren(w);
   const tw = el('div','wrap');
-  const items = [['learn','home',T().learn],['leagues','shield',T().leagues],['quests','target',T().quests],['shop','bag',T().shop],['profile','user',T().profile]];
+  const items = [['learn','home',T().learn],['ranks','star',T().leagues],['quests','target',T().quests],['shop','bag',T().shop],['profile','user',T().profile]];
   if (isAdmin()) items.push(['admin','chart',T().admin]);
-  items.forEach(([k, i, t]) => { const b = btn(null, null, () => go(k)); b.append(i === 'shield' ? shieldSVG(U.league || 0, 26) : ico(i), document.createTextNode(t)); if (tab === k) b.setAttribute('aria-current','page'); tw.append(b); });
+  items.forEach(([k, i, t]) => { const b = btn(null, null, () => go(k)); b.append(ico(i), document.createTextNode(t)); if (tab === k) b.setAttribute('aria-current','page'); tw.append(b); });
   tabsEl.replaceChildren(tw);
 }
 function go(k){ tab = k; if (location.hash === '#' + k) route(); else location.hash = k; }
@@ -1503,16 +1547,16 @@ function outOfHearts(onRefill, onQuit){
   const m = modal([p, el('h1', null, T().outHearts), row, el('p','muted', T().outBody)], [refillBtn(() => { m.close(); onRefill(); }), btn('link', T().noThanks, () => { m.close(); onQuit(); })]);
   sfx.bad();
 }
-function runLesson(d, tr, n, practice){
+function runLesson(d, tr, n, practice, opts){
   stopAll(); regen();
-  if (!practice && U.hearts <= 0) return outOfHearts(() => runLesson(d, tr, n, practice), () => route());
-  const R = runnerShell(practice), items = buildItems(d, tr, n), scored = items.filter(x => x.type !== 'explain').length;
+  if (!practice && U.hearts <= 0) return outOfHearts(() => runLesson(d, tr, n, practice, opts), () => route());
+  const R = runnerShell(practice), items = opts && opts.items ? opts.items : buildItems(d, tr, n), scored = items.filter(x => x.type !== 'explain').length;
   const queue = items.map(it => ({...it, retry:false})); let pos = 0, passed = 0, mistakes = 0, combo = 0, bestCombo = 0; const t0 = Date.now();
   R.close.addEventListener('click', () => quitSheet(() => {}, async () => { stopAll(); await save(); route(); }));
   const show = () => {
     stopAll();
     if (pos >= queue.length) return finish();
-    const it = queue[pos]; R.bw.replaceChildren(); R.foot.className = 'foot'; R.fw.replaceChildren();
+    const it = queue[pos]; window.__curItem = it; R.bw.replaceChildren(); R.foot.className = 'foot'; R.fw.replaceChildren();
     const check = btn('btn block', it.type === 'explain' ? T().cont : T().check); check.disabled = it.type !== 'explain';
     let answer = null, pl = null; const setAns = v => { answer = v; check.disabled = !v; };
     const title = t => el('h2','q-title', t);
@@ -1538,6 +1582,43 @@ function runLesson(d, tr, n, practice){
     } else if (it.type === 'drill'){
       const line = el('div','char-line'); line.append(mascot('happy', 80), en('div','bubble', it.dr.prompt));
       R.bw.append(title(T().drill), line, answerBox(setAns));
+    } else if (it.type === 'meaning'){
+      const rev = !!it.rev; R.bw.append(title(rev ? X2('meaningRevT') : X2('meaningT')));
+      const card = el('div','word-card');
+      if (rev){ const g = el('p','term', it.v.ar); g.lang = 'ar'; g.dir = 'rtl'; card.append(g); }
+      else { const t = en('p','term', it.v.term); card.append(t); pl = player([{id:'tts-' + it.v.term, text:it.v.term, who:'tutor'}], {lockText:true, hide:true}); card.append(pl); }
+      R.bw.append(card);
+      const ul = el('ul','opts');
+      shuffle([it.v].concat(it.others)).forEach(o => { const li = el('li'), b = btn('opt', rev ? o.term : o.ar); if (o === it.v) b.dataset.ok = '1'; if (rev){ b.lang = 'en'; b.dir = 'ltr'; } else { b.lang = 'ar'; b.dir = 'rtl'; } b.setAttribute('aria-pressed','false'); b.addEventListener('click', () => { sfx.tap(); [...ul.querySelectorAll('.opt')].forEach(x => x.setAttribute('aria-pressed', String(x === b))); setAns(o); }); li.append(b); ul.append(li); });
+      R.bw.append(ul);
+    } else if (it.type === 'match'){
+      R.bw.append(title(X2('matchT')));
+      const grid = el('div','match'), colA = el('div','mcol'), colB = el('div','mcol'); let sel = null, left = it.pairs.length; it.wrongs = 0;
+      const mk = (txt, side, v, ar) => { const b = btn('tile mt', txt); if (ar){ b.lang = 'ar'; b.dir = 'rtl'; } else { b.lang = 'en'; b.dir = 'ltr'; } b.dataset.k = v.term; b.dataset.side = side;
+        b.addEventListener('click', () => {
+          if (b.disabled) return;
+          if (!sel || sel.dataset.side === side){ if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); sfx.tap(); if (side === 'a') playClip({id:'tts-' + v.term, text:v.term}, RATE); return; }
+          if (sel.dataset.k === b.dataset.k){ [sel, b].forEach(x => { x.classList.remove('sel'); x.classList.add('paired'); x.disabled = true; }); sel = null; sfx.good(); if (--left === 0) setAns(true); }
+          else { it.wrongs++; sfx.bad(); const a = sel; shake(a); shake(b); a.classList.remove('sel'); sel = null; }
+        }); return b; };
+      shuffle(it.pairs).forEach(v => colA.append(mk(v.term, 'a', v, false)));
+      shuffle(it.pairs).forEach(v => colB.append(mk(v.ar, 'b', v, true)));
+      grid.append(colA, colB); R.bw.append(grid);
+    } else if (it.type === 'gap'){
+      R.bw.append(title(X2('gapT')));
+      const words = it.clip.text.split(/\s+/), sent = en('p','gap-line');
+      words.forEach((w, k) => { if (k === it.idx){ const sp = el('span','blank', '\u00a0'); sent.append(sp, document.createTextNode((it.tail || '') + ' ')); } else sent.append(document.createTextNode(w + ' ')); });
+      R.bw.append(sent);
+      const pool = el('div','tiles'); pool.dir = 'ltr';
+      shuffle([it.word].concat(it.others)).forEach(o => { const b = btn('tile', o); b.lang = 'en'; if (o === it.word) b.dataset.ok = '1'; b.addEventListener('click', () => { sfx.tap(); pool.querySelectorAll('.tile').forEach(x => x.classList.toggle('sel', x === b)); sent.querySelector('.blank').textContent = o; setAns(o); }); pool.append(b); });
+      R.bw.append(pool);
+    } else if (it.type === 'listen'){
+      R.bw.append(title(X2('listenT')));
+      pl = player(it.clips, {hide:true, lockText:true, limit:2, speakers:it.dlg}); R.bw.append(pl);
+      if (it.q) R.bw.append(en('p','scene', it.q));
+      const ul = el('ul','opts');
+      shuffle(it.o.map((t, k) => ({t, ok:k === 0}))).forEach(o => { const li = el('li'), b = en('button','opt', o.t); b.type = 'button'; if (o.ok) b.dataset.ok = '1'; b.setAttribute('aria-pressed','false'); b.addEventListener('click', () => { sfx.tap(); [...ul.querySelectorAll('.opt')].forEach(x => x.setAttribute('aria-pressed', String(x === b))); setAns(o); }); li.append(b); ul.append(li); });
+      R.bw.append(ul);
     } else if (it.type === 'choose'){
       R.bw.append(title(T().choose));
       if (it.scene) R.bw.append(en('p','scene', it.scene));
@@ -1545,7 +1626,7 @@ function runLesson(d, tr, n, practice){
       pl = player([it.nd.npc], {hide:true});
       const ul = el('ul','opts');
       shuffle([{t:it.nd.ok.text, ok:true}, {t:it.nd.wrong[0][0], fb:it.nd.wrong[0][1]}, {t:it.nd.wrong[1][0], fb:it.nd.wrong[1][1]}]).forEach(o => {
-        const li = el('li'), b = en('button','opt', o.t); b.type = 'button'; b.setAttribute('aria-pressed','false');
+        const li = el('li'), b = en('button','opt', o.t); b.type = 'button'; if (o.ok) b.dataset.ok = '1'; b.setAttribute('aria-pressed','false');
         b.addEventListener('click', () => { sfx.tap(); [...ul.querySelectorAll('.opt')].forEach(x => x.setAttribute('aria-pressed', String(x === b))); answer = o; check.disabled = false; });
         li.append(b); ul.append(li);
       });
@@ -1562,11 +1643,16 @@ function runLesson(d, tr, n, practice){
       else if (it.type === 'build'){ ok = norm(answer) === norm(it.clip.text); if (!ok) extra = [en('p','fbt', it.clip.text)]; }
       else if (it.type === 'respond'){ ok = keysOk(it.v.keys, answer) || sentSim(it.v.model.text, answer) >= .75; extra = [en('p','fbt', it.v.model.text)]; }
       else if (it.type === 'drill'){ ok = keysOk(it.dr.keys, answer) || sentSim(it.dr.model.text, answer) >= .75; extra = [en('p','fbt', it.dr.model.text)]; }
+      else if (it.type === 'meaning'){ ok = answer === it.v; if (!ok) extra = [en('p','fbt', it.v.term + ' = '), Object.assign(el('p','fbt', it.v.ar), {lang:'ar', dir:'rtl'})]; }
+      else if (it.type === 'match'){ ok = true; if (it.wrongs) mistakes += 0; }
+      else if (it.type === 'gap'){ ok = norm(answer) === norm(it.word); extra = [en('p','fbt', it.clip.text)]; }
+      else if (it.type === 'listen'){ ok = !!answer.ok; if (!ok) extra = [en('p','fbt', it.o[0])]; }
       else if (it.type === 'choose'){ ok = !!answer.ok; extra = ok ? [] : [en('p','fbt', answer.fb), en('p','fbt', it.nd.ok.text)]; }
       if (ok){ passed++; combo++; bestCombo = Math.max(bestCombo, combo); sfx.good(); }
       else { combo = 0; mistakes++; sfx.bad(); if (!it.retry) queue.push({...it, retry:true}); if (!practice){ U.hearts = Math.max(0, U.hearts - 1); if (U.hearts < MAX_HEARTS && U.hearts === MAX_HEARTS - 1) U.heartsAt = Date.now(); R.setHearts(); anim(() => G.fromTo(R.hearts, {scale:1.4}, {scale:1, duration:.4, ease:SPRING})); } shake(R.bw); }
       R.bw.querySelectorAll('button,textarea').forEach(x => { if (!x.closest('.player')) x.disabled = true; });
-      if (it.type === 'choose') R.bw.querySelectorAll('.opt').forEach(b => { if (b.getAttribute('aria-pressed') === 'true') b.classList.add(ok ? 'good' : 'bad'); });
+      if (it.type === 'gap' || (it.type === 'meaning' && !it.rev && ok)) setTimeout(() => playClip(it.type === 'gap' ? it.clip : it.v.ctx, RATE), 250);
+      if (/choose|meaning|listen/.test(it.type)) R.bw.querySelectorAll('.opt').forEach(b => { if (b.getAttribute('aria-pressed') === 'true') b.classList.add(ok ? 'good' : 'bad'); });
       R.foot.className = 'foot ' + (ok ? 'good' : 'bad'); R.fw.replaceChildren();
       const fb = el('div','fb'), badge = el('div','badge'), txt = el('div','stack'); txt.style.gap = '6px';
       badge.append(ico(ok ? 'check' : 'x')); badge.style.color = ok ? 'var(--green)' : 'var(--cardinal)';
@@ -1587,7 +1673,7 @@ function runLesson(d, tr, n, practice){
   };
   const finish = async () => {
     stopAll();
-    const key = d.id + '/' + tr.id + '/' + n, acc = scored ? Math.round(scored / (scored + mistakes) * 100) : 100, score = acc / 100, perfect = mistakes === 0;
+    const key = opts && opts.key ? opts.key : d.id + '/' + tr.id + '/' + n, acc = scored ? Math.round(scored / (scored + mistakes) * 100) : 100, score = acc / 100, perfect = mistakes === 0;
     if (U.done[key] == null || score > U.done[key]) U.done[key] = score;
     if (practice && U.hearts < MAX_HEARTS) U.hearts += 1;
     const xp = practice ? 5 : 10 + (perfect ? 5 : 0);
@@ -1788,7 +1874,7 @@ function watch(){
 
 /* ================= admin dashboard ================= */
 const adm = {q:'', dept:'', sort:'xp', dir:-1};
-async function admin(){
+async function adminOld(){
   if (!isAdmin()){ page([el('p','err', T().notAdmin)]); return; }
   const w = page([el('h1', null, T().adminT), el('p','muted', T().loading)], true);
   let data; try { data = await Store.adminData(); } catch (e) { w.append(el('p','err', T().e_net + ' ' + (e.message || ''))); return; }
@@ -1827,12 +1913,12 @@ async function admin(){
             btn('btn blue', T().exportEvents, () => csv(events.map(e => ({date:new Date(e.at).toISOString(), staffId:e.staffId, name:e.name, dept:e.dept, type:e.type, key:e.key || e.level || e.video || '', score:e.score != null ? Math.round(e.score * 100) : '', xp:e.xp})), 'host-english-activity-' + dayKey() + '.csv')),
             btn('btn ghost', T().print, () => window.print()));
   const sec = (t, n) => { const c = el('div','card stack'); c.append(el('h2', null, t), n); return c; };
-  w.replaceChildren(el('h1', null, T().adminT), kpis, ex, sec(T().byDept, deptBox), sec(T().levelsT, lvBox), sec(T().perDay, cols), el('h2', null, T().people), filters, tableBox);
+  w.replaceChildren(el('h1', null, T().adminT), ...(window.ADMIN_TOP || []), kpis, ex, sec(T().byDept, deptBox), sec(T().levelsT, lvBox), sec(T().perDay, cols), el('h2', null, T().people), filters, tableBox);
   popIn([...kpis.children]); anim(() => { G.from(w.querySelectorAll('.bars .t i'), {width:0, duration:.8, ease:'power2.out', stagger:.03}); G.from(cols.children, {scaleY:0, transformOrigin:'bottom center', duration:.6, stagger:.01}); });
 }
 
 /* ================= router & boot ================= */
-const ROUTES = {learn, leagues, quests, shop, profile, watch, admin};
+const ROUTES = {learn, ranks, quests, shop, profile, watch, admin};
 function route(){
   stopAll(); openPop = null; closeSheet();
   if (!U) return location.hash === '#setup' ? setupScreen() : welcome();
@@ -1858,10 +1944,11 @@ async function boot(){
 }
 async function start(){
   U = Object.assign(newUser(U.staffId, U.name, U.dept), U);
-  ['chests','achLv','done','videos','units','days','lessonsByDay'].forEach(k => { if (!U[k] || typeof U[k] !== 'object') U[k] = {}; });
+  ['chests','achLv','done','videos','units','days','lessonsByDay','bankDone'].forEach(k => { if (!U[k] || typeof U[k] !== 'object') U[k] = {}; });
   if (U.gems == null) U.gems = 500; if (U.hearts == null) U.hearts = MAX_HEARTS;
   regen();
-  const moved = await rollWeek();
+  const moved = null;
+  await claimAwards();
   route();
   if (moved) setTimeout(() => { const lg = LEAGUES[U.league][L]; const m = modal([shieldSVG(U.league, 140), el('h1', null, moved === 'up' ? T().promoted(lg) : T().demoted(lg))], [btn('btn block', T().cont, () => { m.close(); })]); if (moved === 'up'){ confetti(); sfx.done(); } }, 400);
 }
@@ -1869,6 +1956,287 @@ window.addEventListener('hashchange', () => { if (U) route(); else if (!UID) { i
 document.addEventListener('click', e => { if (openPop && !e.target.closest('.pop') && !e.target.closest('.node')) closePop(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 (async () => { chrome(false); try { await Store.init(); } catch (e) { console.error(e); } boot(); })();
+
+/* ================= Journey v2: daily commitment, one continuous day map, ranks, admin XP ================= */
+Object.assign(UI[0], {
+  leagues:'Ranks', goalQ:'How much time can you give each day?',
+  goals:[['2 minutes','Quick daily check-in','I'],['3 minutes','Steady habit','II'],['5 minutes','Full commitment','III']],
+  e_roster:'Your staff ID is not on the employee list yet. Ask your administrator to add you.',
+  yourMap:'Your map', mapHint:'Each circle is a colleague, placed on the day they have reached.', rankNow:(r, n) => 'You are #' + r + ' of ' + n + ' on the map',
+  dayOf:(d, n) => 'Day ' + d + ' of ' + n, nextTask:'Next task', courseDone:'Course complete! Replay any day below to keep your XP growing.',
+  commit:(m) => m + ' a day', start2:'Start', practiceT:'Practise', lockedT:'Locked', dayItems:'Today’s tasks', videoTask:'Watch and learn', bankTask:'Listen and choose', bankBuild:'Listen and build',
+  xpLbl:'XP', streakLbl:'Streak', multLbl:n => 'Streak bonus ×' + n.toFixed(2), rankXp:'XP ranking', rankStreak:'Streak ranking', youLbl:'You',
+  addEmp:'Add employee', empHint:'Only people on this list can create an account. Staff ID, name and department.', empAdded:'Employee added', empRemoved:'Removed from the list', rosterEmpty:'No one on the list yet.',
+  awardT:'Add XP for physical English', awardHint:'Give XP for a face-to-face English activity done on the job or in training.', pickStaff:'Staff ID', activityL:'Activity', xpAmt:'XP to add', giveXp:'Add XP', xpGiven:n => '+' + n + ' XP added', noStaff:'No employee with that staff ID.',
+  onList:'On the list', signedUp:'Account created', notYet:'Not signed up yet', remove:'Remove',
+  bankT:'Listen & choose', courseT:'Course'
+});
+Object.assign(UI[1], {
+  leagues:'الترتيب', goalQ:'كم من الوقت يمكنك تخصيصه يومياً؟',
+  goals:[['دقيقتان','متابعة سريعة','I'],['3 دقائق','عادة ثابتة','II'],['5 دقائق','التزام كامل','III']],
+  e_roster:'رقمك الوظيفي غير موجود في قائمة الموظفين بعد. اطلب من المسؤول إضافتك.',
+  yourMap:'خريطتك', mapHint:'كل دائرة زميل، وتقع على اليوم الذي وصل إليه.', rankNow:(r, n) => 'أنت #' + r + ' من ' + n + ' على الخريطة',
+  dayOf:(d, n) => 'اليوم ' + d + ' من ' + n, nextTask:'المهمة التالية', courseDone:'اكتمل المسار! أعد أي يوم لتزيد نقاطك.',
+  commit:(m) => m + ' يومياً', start2:'ابدأ', practiceT:'تدرّب', lockedT:'مغلق', dayItems:'مهام اليوم', videoTask:'شاهد وتعلّم', bankTask:'استمع واختر', bankBuild:'استمع وركّب',
+  xpLbl:'XP', streakLbl:'السلسلة', multLbl:n => 'مكافأة السلسلة ×' + n.toFixed(2), rankXp:'ترتيب النقاط', rankStreak:'ترتيب السلسلة', youLbl:'أنت',
+  addEmp:'إضافة موظف', empHint:'فقط من في هذه القائمة يمكنه إنشاء حساب.', empAdded:'تمت إضافة الموظف', empRemoved:'تمت الإزالة من القائمة', rosterEmpty:'لا أحد في القائمة بعد.',
+  awardT:'أضف نقاطاً لنشاط إنجليزي حضوري', awardHint:'امنح نقاط XP لنشاط إنجليزي وجهاً لوجه.', pickStaff:'الرقم الوظيفي', activityL:'النشاط', xpAmt:'النقاط', giveXp:'أضف النقاط', xpGiven:n => '+' + n + ' XP', noStaff:'لا يوجد موظف بهذا الرقم.',
+  onList:'في القائمة', signedUp:'تم إنشاء الحساب', notYet:'لم يسجّل بعد', remove:'إزالة',
+  bankT:'استمع واختر', courseT:'المسار'
+});
+const S2 = k => (UI[L][k] !== undefined ? UI[L][k] : UI[0][k]);
+
+const PHYS = ['Guest greeting role-play', 'Phone call practice', 'Shift briefing in English', 'Menu or service description', 'Complaint handling practice', 'Team huddle in English', 'Classroom English session', 'Other physical practice'];
+const X2 = k => (UI[L][k] !== undefined ? UI[L][k] : UI[0][k]);
+Object.assign(UI[0], {meaningT:'What does this mean?', meaningRevT:'Which English word means this?', matchT:'Tap the matching pairs', gapT:'Fill in the gap', listenT:'Listen and answer',
+  sk:{w:'New words', s:'Key sentences', g:'Grammar', r:'Roleplay', v:'Watch and learn', x:'Review', b:'Listening'}, weekLbl:'This week', rankWeek:'Weekly XP'});
+Object.assign(UI[1], {meaningT:'ما معنى هذه الكلمة؟', meaningRevT:'ما الكلمة الإنجليزية بهذا المعنى؟', matchT:'طابق الأزواج', gapT:'أكمل الفراغ', listenT:'استمع وأجب',
+  sk:{w:'كلمات جديدة', s:'جمل أساسية', g:'القواعد', r:'لعب الأدوار', v:'شاهد وتعلّم', x:'مراجعة', b:'استماع'}, weekLbl:'هذا الأسبوع', rankWeek:'نقاط الأسبوع'});
+
+/* ---- seeded randomness so a session looks the same each time it opens ---- */
+const seedOf = str => { let h = 2166136261; for (const c of str) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+const rngOf = key => { let a = seedOf(key); return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const sshuffle = (arr, r) => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+const ALLV = [], ALLW = [];
+DEPTS.forEach(d => TRACKS.forEach(tr => { const c = COURSE[d.id][tr.id]; c[1].forEach(v => { if (v.ar) ALLV.push(v); }); c[0].forEach(cl => cl.text.split(/\s+/).forEach(w => { const x = w.replace(/[^A-Za-z’']/g, ''); if (x.length >= 4) ALLW.push(x); })); }));
+const UNIQW = [...new Set(ALLW.map(w => w.toLowerCase()))];
+
+/* ---- exercise builders ---- */
+function exMeaning(v, r, rev){ if (!v.ar) return {type:'respond', v}; const others = sshuffle(ALLV.filter(x => x.ar !== v.ar && x.term !== v.term), r).slice(0, 3); return {type:'meaning', v, others, rev}; }
+function exGap(clip, r){
+  const words = clip.text.split(/\s+/), cand = words.map((w, i) => [w.replace(/[^A-Za-z’']/g, ''), i]).filter(([w]) => w.length >= 4);
+  if (!cand.length) return {type:'build', clip};
+  const [word, idx] = cand[Math.floor(r() * cand.length)], lw = word.toLowerCase();
+  const others = sshuffle(UNIQW.filter(w => w !== lw), r).slice(0, 3);
+  const clean = words.slice(); clean[idx] = words[idx].replace(word, '');
+  return {type:'gap', clip, idx, word, others, tail:clean[idx]};
+}
+function unitPool(u){
+  const c = COURSE[u.d.id][u.tr.id], r = rngOf('pool/' + u.d.id + u.tr.id);
+  return [...c[0].map(cl => ({type:'build', clip:cl})), ...c[0].map(cl => exGap(cl, r)), ...c[1].map(v => exMeaning(v, r, false)), ...c[1].map(v => exMeaning(v, r, true)), ...c[2].drills.map(dr => ({type:'drill', dr})), ...c[3].nodes.map(nd => ({type:'choose', nd}))];
+}
+function sessionItems(it){
+  const u = it.u, c = u ? COURSE[u.d.id][u.tr.id] : null, r = rngOf(it.id);
+  if (it.k === 'w') return [exMeaning(c[1][0], r, false), exMeaning(c[1][1], r, false), (c[1].filter(v => v.ar).length >= 2 ? {type:'match', pairs:c[1].filter(v => v.ar)} : {type:'build', clip:c[0][0]}), exMeaning(c[1][2], r, true), {type:'respond', v:c[1][0]}];
+  if (it.k === 's') return [{type:'build', clip:c[0][0]}, exGap(c[0][1], r), {type:'repeat', clip:c[0][2]}, {type:'build', clip:c[0][3]}, exGap(c[0][0], r)];
+  if (it.k === 'g') return [{type:'explain', clip:c[2].explain, title:c[2].title}, ...c[2].drills.map(dr => ({type:'drill', dr})), exGap(c[2].drills[0].model, r)];
+  if (it.k === 'r') return [...c[3].nodes.map((nd, i) => ({type:'choose', nd, scene: i === 0 ? c[3].scene : null})), {type:'respond', v:c[1][1]}, {type:'respond', v:c[1][2]}];
+  if (it.k === 'x'){ const pool = unitPool(u).concat(it.prev ? unitPool(it.prev) : []); return sshuffle(pool, r).slice(0, 6); }
+  if (it.k === 'b') return it.bank.map(b => b.t === 'dict' ? {type:'build', clip:b.clips[0]} : {type:'listen', clips:b.clips, q:b.q, o:b.o, dlg:b.t === 'dlg'});
+  return [];
+}
+
+/* ---- the whole course as one ordered list of short sessions ----
+   track by track (from the placed level), own department first, then the generic guest-service syllabus,
+   then every other department; a listening session after each unit while the listening bank lasts */
+const LESSON_IDX = {};
+const seqCache = {};
+const PER = [1, 2, 3];
+const perDay = u => PER[Math.min(3, Math.max(1, (u && u.goal) || 1)) - 1];
+const trackIndex = tr => TRACKS.indexOf(tr);
+function deptOrder(pid){
+  const generic = pid === 'service-language' ? 'front-office' : 'service-language';
+  return [pid, generic, ...DEPTS.map(d => d.id).filter(x => x !== pid && x !== generic)];
+}
+function seqFor(pid, lv){
+  const ck = pid + '|' + lv; if (seqCache[ck]) return seqCache[ck];
+  const t0 = trackOf(lv), tracks = TRACKS.slice(t0).concat(TRACKS.slice(0, t0));
+  const bank = BANKCLIPS.slice().sort((a, b) => a.lv - b.lv), items = []; let prev = null, bi = 0;
+  tracks.forEach(tr => deptOrder(pid).forEach(did => {
+    const d = DEPTS.find(x => x.id === did), u = {d, tr}, base = 'u/' + d.id + '/' + tr.id + '/';
+    ['w', 's', 'g', 'r'].forEach(k => items.push({k, u, d, tr, id:base + k}));
+    items.push({k:'v', u, d, tr, id:base + 'v', key:d.id + '/' + tr.id + '/v'});
+    items.push({k:'x', u, d, tr, prev, id:base + 'x'});
+    if (bi < bank.length){ items.push({k:'b', bank:bank.slice(bi, bi + 3), d, tr, id:'b/' + bi}); bi += 3; }
+    prev = u;
+  }));
+  return seqCache[ck] = items;
+}
+const seqOf = u => seqFor((u && (u.path || staffDept(u.dept).path)) || 'service-language', u && u.level != null ? u.level : 0);
+function itemDone(it, u = U){ if (it.k === 'v') return !!(u.videos || {})[it.key]; return (u.done || {})[it.id] != null; }
+function cursorOf(u){ const seq = seqOf(u); let i = 0; while (i < seq.length && itemDone(seq[i], u)) i++; return i; }
+const dayIndexOf = (u, total) => Math.min(total - 1, Math.floor(cursorOf(u) / perDay(u)));
+function streakMult(s){ return s <= 1 ? 1 : Math.min(2, Math.round((1 + (s - 1) * 0.1) * 100) / 100); }
+function itemTitle(it){ return X2('sk')[it.k] + ' · ' + it.d.name[L] + ' · ' + T().trackNames[trackIndex(it.tr)]; }
+/* ---- XP: everything counts, multiplied by the streak ---- */
+async function award(xp0, ev){
+  regen();
+  const today = dayKey(), prevStreak = effectiveStreak(U), out = {quests:[], ach:[], gems:0, freezeUsed:false, monthDone:false};
+  const wk = weekKey(); if (U.week !== wk){ U.week = wk; U.weekXp = 0; }
+  let streakUp = false;
+  if (U.lastDay !== today){
+    const gap = U.lastDay ? daysBetween(U.lastDay, today) : 99;
+    if (gap === 1) U.streak += 1;
+    else if (gap === 2 && U.freezes > 0){ U.freezes -= 1; U.streak += 1; out.freezeUsed = true; }
+    else U.streak = 1;
+    U.lastDay = today; streakUp = true;
+  }
+  U.best = Math.max(U.best || 0, U.streak);
+  const mult = streakMult(effectiveStreak(U)), xp = Math.round(xp0 * mult * (boostOn() ? 2 : 1));
+  out.xp = xp; out.mult = mult;
+  U.xp += xp; U.weekXp += xp; U.days[today] = (U.days[today] || 0) + xp;
+  const s = qState(); s.xp += xp;
+  if (ev.type === 'lesson'){
+    U.lessonsByDay[today] = (U.lessonsByDay[today] || 0) + 1; s.lessons += 1; s.combo = Math.max(s.combo, ev.combo || 0);
+    if ((ev.score || 0) >= .9) s.perfect += 1; if (ev.score === 1) U.perfects = (U.perfects || 0) + 1;
+    const m = mState(); m.lessons += 1; if (m.lessons >= MONTH_GOAL && !m.claimed){ m.claimed = true; U.gems += 100; out.monthDone = true; }
+    const g = ev.score === 1 ? 10 : 5; U.gems += g; out.gems += g;
+  }
+  questsFor(today).forEach(q => { if (!s.claimed.includes(q.id) && qVal(q, s) >= q.n){ s.claimed.push(q.id); U.questsDone = (U.questsDone || 0) + 1; U.gems += q.gems; out.quests.push(q); } });
+  ACH.forEach(a => { const lv = achLevel(a); if (lv > (U.achLv[a[0]] || 0)){ U.achLv[a[0]] = lv; out.ach.push([a, lv]); } });
+  await save();
+  Store.logEvent({uid:UID, staffId:U.staffId, name:U.name, dept:U.dept, at:Date.now(), day:today, xp, mult, ...ev}).catch(() => {});
+  out.streakUp = streakUp && U.streak > prevStreak; out.goalMet = ev.type === 'lesson' && lessonsToday() === U.goal;
+  return out;
+}
+
+/* ---- starting a task ---- */
+function startItem(it){
+  stopAll(); closeSheet();
+  if (it.k === 'v') return videoTask(it);
+  runLesson(it.d, it.tr, 0, itemDone(it), {items:sessionItems(it), key:it.id});
+}
+function videoTask(it){
+  const R = runnerShell(true); R.hearts.hidden = true; R.close.addEventListener('click', () => { stopAll(); route(); });
+  const [vid, title] = VID[it.d.vids[trackIndex(it.tr) % it.d.vids.length]];
+  R.bw.append(el('h2','q-title', X2('sk').v), en('p', null, title), videoFrame(vid));
+  R.fw.append(btn('btn block', T().watchedBtn, async () => { stopAll(); const first = !U.videos[it.key]; U.videos[it.key] = Date.now(); const r = await award(first ? 5 : 2, {type:'video', key:it.key, video:vid}); sfx.good(); afterReward(r); }));
+  popIn([...R.bw.children]);
+}
+/* XP the administrator gave for physical English activities, collected when the employee next opens the app */
+async function claimAwards(){
+  let list = []; try { list = await Store.myAwards(UID); } catch (e) { console.warn(e); return; }
+  if (!list.length) return;
+  const total = list.reduce((a, x) => a + (x.xp || 0), 0);
+  U.xp += total; const wk = weekKey(); if (U.week !== wk){ U.week = wk; U.weekXp = 0; } U.weekXp += total; U.days[dayKey()] = (U.days[dayKey()] || 0) + total;
+  await save();
+  for (const x of list){ try { await Store.claimAward(x.id); } catch (e) {} }
+  setTimeout(() => toast('bolt', '+' + total + ' XP · ' + list.map(x => x.activity).join(', '), 'var(--peacock)'), 600);
+}
+/* ---- the continuous day map ---- */
+function miniAv(name, me){
+  const a = el('span', 'mini' + (me ? ' me' : ''), ((name || '?').trim()[0] || '?').toUpperCase()); a.title = name || '';
+  return a;
+}
+async function learn(){
+  if (U.level == null && !U.placed) return levelScreen();
+  const w = page([el('p','muted', T().loading)]);
+  let rows = []; try { rows = await Store.board(); } catch (e) { console.warn(e); }
+  w.replaceChildren();
+  const seq = seqOf(U), P = perDay(U), total = Math.ceil(seq.length / P), cur = cursorOf(U), finished = cur >= seq.length;
+  const today = dayIndexOf(U, total), mine = {uid:UID, name:U.name, staffId:U.staffId, dept:U.dept, xp:U.xp, streak:effectiveStreak(U), cur, goal:U.goal};
+  const people = rows.filter(r => r.uid !== UID).concat([mine]);
+  const ahead = people.filter(p => p.uid !== UID && (p.cur || 0) > cur).length;
+
+  const card = el('section','today-card dark');
+  const top = el('div','row'); top.style.justifyContent = 'space-between';
+  top.append(el('p','cap', S2('dayOf')(today + 1, total)), el('p','cap', S2('commit')(T().goals[(U.goal || 2) - 1][0])));
+  card.append(top);
+  if (!finished){
+    const nx = seq[cur];
+    card.append(el('p','cap', S2('nextTask')), en('h2', null, itemTitle(nx)), btn('btn white block', S2('start2'), () => startItem(nx)));
+  } else card.append(el('p', null, S2('courseDone')));
+  card.append(el('p','cap', S2('rankNow')(ahead + 1, people.length)));
+  w.append(card);
+  const multNow = streakMult(effectiveStreak(U));
+  const multLine = el('p','cap muted', S2('multLbl')(multNow)); w.append(multLine);
+
+  w.append(el('h2', null, S2('yourMap')), el('p','muted', S2('mapHint')));
+  const pathBox = el('div','path');
+  for (let k = 0; k < total; k++){
+    const done = cur >= Math.min(seq.length, (k + 1) * P), isCur = !finished && k === today, locked = !done && !isCur;
+    const dx = Math.round(Math.sin(k * .9) * 70) * (L ? -1 : 1);
+    const wrap = el('div','nwrap'); wrap.style.transform = 'translateX(' + dx + 'px)';
+    if (isCur){ const tip = el('div','start-tip', S2('start2')); tip.style.color = 'var(--on-peacock)'; wrap.append(tip); }
+    const n = btn('node' + (done ? ' done' : '') + (isCur ? ' cur' : '') + (locked ? ' locked' : ''));
+    n.append(el('span', null, String(k + 1))); n.setAttribute('aria-label', S2('dayOf')(k + 1, total) + (done ? ' ✓' : ''));
+    n.addEventListener('click', () => dayDetail(k, P, seq));
+    wrap.append(n);
+    const here = people.filter(p => Math.min(total - 1, Math.floor((p.cur || 0) / P)) === k);
+    if (here.length){
+      const av = el('div','dayav');
+      here.slice(0, 5).forEach(p => av.append(miniAv(p.name || p.staffId, p.uid === UID)));
+      if (here.length > 5) av.append(el('span','cap', '+' + (here.length - 5)));
+      wrap.append(av);
+    }
+    pathBox.append(wrap);
+  }
+  w.append(pathBox);
+  popIn([...pathBox.children].slice(0, 12), {stagger:.03});
+  /* leaderboard snapshot under the map */
+  const sum = el('div','card'); sum.append(el('h2', null, S2('rankXp')));
+  const top5 = people.slice().sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 5);
+  const ul = el('ul','lb'); top5.forEach((p, i) => { const li = el('li', p.uid === UID ? 'me' : null); li.append(el('span','rk', String(i + 1)), miniAv(p.name || p.staffId, p.uid === UID), el('span','nm', (p.name || p.staffId) + (p.uid === UID ? ' · ' + S2('youLbl') : '')), el('span','xp', (p.xp || 0) + ' ' + S2('xpLbl'))); ul.append(li); });
+  sum.append(ul); w.append(sum);
+  w.append(btn('link', S2('rankXp') + ' →', () => go('ranks')));
+}
+function dayDetail(k, P, seq){
+  const items = seq.slice(k * P, k * P + P), cur = cursorOf(U), nodes = [el('p','cap muted', S2('dayOf')(k + 1, Math.ceil(seq.length / P))), el('h2', null, S2('dayItems'))];
+  const list = el('div','stack'); list.style.gap = '10px';
+  items.forEach(it => {
+    const idx = seq.indexOf(it), done = itemDone(it), isNext = idx === cur;
+    const b = btn('choice', null, () => { if (!done && !isNext) return; closeSheet(); startItem(it); });
+    b.append(el('span','t', itemTitle(it)), el('span','s', done ? '✓' : isNext ? S2('start2') : S2(isNext ? 'start2' : 'lockedT')));
+    if (!done && !isNext) b.disabled = true;
+    if (done){ b.querySelector('.s').textContent = S2('practiceT'); }
+    if (isNext) b.setAttribute('aria-pressed', 'true');
+    list.append(b);
+  });
+  nodes.push(list, btn('btn ghost block', T().cont, closeSheet));
+  sheet(nodes);
+}
+
+/* ---- ranks: XP and streak ---- */
+let rankMode = 'xp';
+async function ranks(){
+  const w = page([el('p','muted', T().loading)]);
+  let rows = []; try { rows = await Store.board(); } catch (e) { console.warn(e); }
+  const wk = weekKey(), me = {uid:UID, name:U.name, staffId:U.staffId, dept:U.dept, xp:U.xp || 0, weekXp:U.week === wk ? U.weekXp || 0 : 0, week:wk, streak:effectiveStreak(U), cur:cursorOf(U)};
+  rows = rows.filter(r => r.uid !== UID).map(r => ({...r, weekXp:r.week === wk ? r.weekXp || 0 : 0, streak:r.lastDay && daysBetween(r.lastDay, dayKey()) <= 1 ? r.streak || 0 : 0})).concat([me]);
+  const f = rankMode === 'week' ? 'weekXp' : rankMode, sorted = rows.slice().sort((a, b) => ((b[f] || 0) - (a[f] || 0)) || ((b.xp || 0) - (a.xp || 0)));
+  const seg = el('div','row'); seg.style.flexWrap = 'wrap';
+  [['xp', S2('rankXp')], ['week', X2('rankWeek')], ['streak', S2('rankStreak')]].forEach(([k, t]) => { const b = btn('pill', t, () => { rankMode = k; ranks(); }); b.setAttribute('aria-pressed', String(rankMode === k)); seg.append(b); });
+  const ul = el('ul','lb');
+  sorted.forEach((p, i) => {
+    const li = el('li', p.uid === UID ? 'me' : null);
+    li.append(el('span','rk', String(i + 1)), miniAv(p.name || p.staffId, p.uid === UID));
+    const nm = el('span','nm', (p.name || p.staffId) + (p.uid === UID ? ' · ' + S2('youLbl') : '')); nm.append(el('small', null, staffDept(p.dept).name[L]));
+    const val = rankMode === 'streak' ? (p.streak || 0) + ' · ' + T().dayStreak : (rankMode === 'week' ? p.weekXp || 0 : p.xp || 0) + ' ' + S2('xpLbl');
+    li.append(nm, el('span','xp', val)); ul.append(li);
+  });
+  const head = el('div','league-head'); head.append(el('h1', null, rankMode === 'streak' ? S2('rankStreak') : rankMode === 'week' ? X2('rankWeek') : S2('rankXp')), el('p','muted', S2('multLbl')(streakMult(effectiveStreak(U)))));
+  w.replaceChildren(head, seg, ul);
+  popIn([...ul.children].slice(0, 10), {stagger:.03});
+}
+
+/* ---- signup: commitment step is the daily minutes; roster message ---- */
+/* ---- administrator: employees and physical-activity XP ---- */
+async function admin(){
+  if (!isAdmin()){ page([el('p','err', T().notAdmin)]); return; }
+  const awardCard = el('div','card stack'); awardCard.append(el('h2', null, S2('awardT')), el('p','muted', S2('awardHint')));
+  const sid = el('input'), sel = el('select'), xpIn = el('input'), note = el('input'), dl = el('datalist');
+  sid.placeholder = S2('pickStaff'); sid.setAttribute('list', 'staff-ids'); dl.id = 'staff-ids'; sid.autocomplete = 'off';
+  xpIn.type = 'number'; xpIn.min = '1'; xpIn.max = '500'; xpIn.value = '20';
+  note.placeholder = L ? 'ملاحظة (اختياري)' : 'Note (optional)';
+  [sid, xpIn, note].forEach(x => { x.className = 'typed'; x.style.cssText = 'min-height:0;height:52px'; });
+  sel.className = 'typed'; sel.style.cssText = 'min-height:0;height:52px';
+  PHYS.forEach(a => { const o = el('option', null, a); o.value = a; sel.append(o); });
+  const give = btn('btn block', S2('giveXp'));
+  awardCard.append(el('p','cap', S2('pickStaff')), sid, dl, el('p','cap', S2('activityL')), sel, note, el('p','cap', S2('xpAmt')), xpIn, give);
+  window.ADMIN_TOP = [awardCard];
+  try { await adminOld(); } finally { window.ADMIN_TOP = null; }
+  let users = []; try { users = (await Store.adminData()).users; } catch (e) {}
+  users.forEach(u => { if (u.staffId){ const o = el('option'); o.value = u.staffId; o.label = (u.name || '') + ' · ' + staffDept(u.dept).name[L]; dl.append(o); } });
+  give.addEventListener('click', async () => {
+    const id = sid.value.trim().toLowerCase(), xp = Math.max(1, Math.min(500, Math.round(+xpIn.value) || 0));
+    const who = users.find(u => (u.staffId || '').toLowerCase() === id);
+    if (!who) return toast('x', S2('noStaff'), 'var(--peacock)');
+    give.disabled = true;
+    try { await Store.adminAward(who, xp, sel.value + (note.value.trim() ? ' — ' + note.value.trim() : ''), UID); toast('bolt', S2('xpGiven')(xp) + ' · ' + (who.name || who.staffId), 'var(--peacock)'); sid.value = ''; note.value = ''; }
+    catch (e) { toast('x', T().e_gen + ' ' + (e.code || ''), 'var(--peacock)'); }
+    give.disabled = false;
+  });
+}
 
 </script>
 </body>

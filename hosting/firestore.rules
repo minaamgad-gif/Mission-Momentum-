@@ -20,16 +20,23 @@ service cloud.firestore {
     // ---- Host English (staff English training) ----
     function heSignedIn() { return request.auth != null && request.auth.token.email.matches('.*@staff[.]hostenglish[.]app$'); }
     function heAdmin() { return request.auth != null && request.auth.token.email == 'mamgad@staff.hostenglish.app'; }
-    // private progress: the owner and the administrator
+    // private progress: the owner and the administrator (admin adds XP to anyone)
     match /he_users/{uid} {
       allow read: if heSignedIn() && (request.auth.uid == uid || heAdmin());
       allow create, update: if heSignedIn() && request.auth.uid == uid;
       allow delete: if heAdmin();
     }
-    // leaderboard rows: any signed-in staff member can read
+    // leaderboard rows: any signed-in staff member can read; owner or administrator writes
     match /he_board/{uid} {
       allow read: if heSignedIn();
-      allow write: if heSignedIn() && request.auth.uid == uid;
+      allow write: if heSignedIn() && (request.auth.uid == uid || heAdmin());
+    }
+    // XP the administrator gives for physical English activities; the employee marks it collected
+    match /he_awards/{id} {
+      allow create: if heAdmin();
+      allow read: if heSignedIn() && (resource.data.uid == request.auth.uid || heAdmin());
+      allow update: if heSignedIn() && resource.data.uid == request.auth.uid
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimed']);
     }
     // activity log for reports: staff add their own, only the administrator reads
     match /he_events/{id} {
